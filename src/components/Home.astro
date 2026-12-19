@@ -20,7 +20,7 @@ const currentProjects = projects.filter(item => item.featured).map(item => local
     <p class="intro">{bio.intro}</p>
     <div class="profile-links">
       <a href={`mailto:${bio.email}`}>{t(lang, 'email')}</a>
-      <a href={withBase('documents/cv-academique-julien-soule.pdf')}>{fr ? 'CV académique (PDF)' : 'Academic CV (PDF, French)'}</a>
+      <a href={withBase(fr ? 'documents/cv-academique-julien-soule.pdf' : 'documents/cv-academic-julien-soule-en.pdf')}>{fr ? 'CV académique (PDF, français)' : 'Academic CV (PDF, English)'}</a>
       <a href={pagePath(lang,'cv')}>{fr ? 'Parcours et CV' : 'Career and CV'}</a>
     </div>
     <div class="profile-links scholarly-links" aria-label={fr ? 'Profils scientifiques' : 'Research profiles'}>

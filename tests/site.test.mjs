@@ -66,7 +66,7 @@ test('current research and talks appear on both localized sites', () => {
 test('homepage highlights link to the current academic CV and scientific contributions', () => {
   for (const lang of ['fr','en']) {
     const home = html(lang);
-    assert.ok(home.includes('/documents/cv-academique-julien-soule.pdf'));
+    assert.ok(home.includes(lang === 'fr' ? '/documents/cv-academique-julien-soule.pdf' : '/documents/cv-academic-julien-soule-en.pdf'));
     assert.ok(home.includes('/publications/#aamas-explainability-2025'));
     assert.ok(home.includes('/publications/#jfsma-world-models-2026'));
     assert.ok(home.includes('/projects/mimico/'));
@@ -75,8 +75,12 @@ test('homepage highlights link to the current academic CV and scientific contrib
     const worldModel = html(lang,'projects','ns-mawm');
     assert.ok(worldModel.includes('/publications/#jfsma-world-models-2026'));
     assert.ok(html(lang,'cv').includes('/documents/cv-academique-julien-soule.pdf'));
+    assert.ok(html(lang,'cv').includes('/documents/cv-academic-julien-soule-en.pdf'));
+    assert.ok(html(lang,'cv').includes('/documents/cv-industry-julien-soule-en.pdf'));
   }
   assert.ok(existsSync('dist/documents/cv-academique-julien-soule.pdf'));
+  assert.ok(existsSync('dist/documents/cv-academic-julien-soule-en.pdf'));
+  assert.ok(existsSync('dist/documents/cv-industry-julien-soule-en.pdf'));
   assert.ok(!existsSync('dist/candidatures'));
   assert.ok(!existsSync('dist/documents/FLOMAS_LEFEVRE_BETTINELLI.pdf'));
   assert.ok(!existsSync('dist/static/media/FLOMAS_LEFEVRE_BETTINELLI.ff454d6ae0be105af5b1.pdf'));
