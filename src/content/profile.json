@@ -1,0 +1,18 @@
+{
+  "name": "Julien Soulé",
+  "role": "Researcher in AI and multi-agent systems",
+  "affiliation": "IRIT · Université Toulouse Capitole",
+  "intro": "I study how intelligent agents learn, coordinate and make decisions, combining reinforcement learning, symbolic models and simulation to make collective behaviour easier to understand and control.",
+  "about": "I am a postdoctoral researcher at IRIT, Université Toulouse Capitole. My work connects multi-agent reinforcement learning, neuro-symbolic AI and world models with simulation and optimisation. After a CIFRE PhD with Thales Land & Air Systems, I continued my research at the University of Luxembourg in collaboration with Thales Cyber Solutions. I now contribute to the ANR MIMICO project on agent-based simulation.",
+  "email": "julien.soule@irit.fr",
+  "scholar": "https://scholar.google.com/citations?user=YPZNyaIAAAAJ&hl=fr&oi=ao",
+  "github": "https://github.com/julien6",
+  "linkedin": "https://www.linkedin.com/in/julien-soul%C3%A9-6b2b27173/",
+  "researchgate": "https://www.researchgate.net/profile/Julien-Soule?ev=hdr_xprf",
+  "dblp": "https://dblp.org/pid/367/9947.html",
+  "orcid": "https://orcid.org/0009-0002-3218-2614",
+  "hal": "https://hal.science/search/index?q=authIdHal_i%3A1623409",
+  "role_fr": "Chercheur en IA et systèmes multi-agents",
+  "intro_fr": "J’étudie comment des agents intelligents apprennent, se coordonnent et décident, en associant apprentissage par renforcement, modèles symboliques et simulation pour mieux comprendre et contrôler leurs comportements collectifs.",
+  "about_fr": "Chercheur postdoctoral à l’IRIT, Université Toulouse Capitole, je relie apprentissage par renforcement multi-agent, IA neuro-symbolique et modèles du monde à la simulation et à l’optimisation. Après une thèse CIFRE avec Thales Land & Air Systems, j’ai poursuivi mes recherches à l’Université du Luxembourg en collaboration avec Thales Cyber Solutions. Je contribue aujourd’hui au projet ANR MIMICO sur la simulation à base d’agents."
+}

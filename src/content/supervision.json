@@ -1,0 +1,76 @@
+[
+  {
+    "title": "FLOMAS — doctoral research",
+    "period": "Since 2026",
+    "institution": "MIAI Grenoble Alpes chair · Annecy and Valence",
+    "description": "Participation in the scientific supervision of Antoine Hunsi and Anh Tuan Vu, doctoral researchers working on multi-agent systems and reinforcement learning.",
+    "url": "https://miai-cluster.univ-grenoble-alpes.fr/projets/chaires/flomas-1833965.kjsp",
+    "link_label": "MIAI chair page",
+    "title_fr": "FLOMAS — travaux doctoraux",
+    "period_fr": "Depuis 2026",
+    "institution_fr": "Chaire MIAI Grenoble Alpes · Annecy et Valence",
+    "description_fr": "Participation à l’encadrement scientifique d’Antoine Hunsi et Anh Tuan Vu, doctorants travaillant sur les systèmes multi-agents et l’apprentissage par renforcement.",
+    "link_label_fr": "Page de la chaire MIAI"
+  },
+  {
+    "title": "World models for grassland production forecasting — Master’s internship",
+    "period": "2027 · planned",
+    "institution": "IRIT · ANITI AI4ENV · Airbus",
+    "description": "Internship subject initiated by Julien Soulé with IRIT, ANITI and Airbus: world models and Earth observation for grassland production forecasting. Enzo Claeyssen’s Master’s internship is planned for 2027, with joint supervision.",
+    "url": "#/projects/ai4env-worldmodels",
+    "link_label": "Project and internship subject",
+    "title_fr": "Modèles du monde pour la prévision de production des prairies — stage de master",
+    "period_fr": "2027 · prévu",
+    "institution_fr": "IRIT · ANITI AI4ENV · Airbus",
+    "description_fr": "Sujet de stage porté par Julien Soulé avec l’IRIT, ANITI et Airbus : modèles du monde et observation de la Terre pour la prévision de production des prairies. Le stage de master d’Enzo Claeyssen est prévu en 2027, dans le cadre d’un encadrement partagé.",
+    "link_label_fr": "Projet et sujet de stage"
+  },
+  {
+    "title": "CalISiCell — Master’s internship topic",
+    "period": "2027 · planned",
+    "institution": "IRIT · REVA and SMAC",
+    "description": "Internship topic developed with David Bernard, under Sylvain Cussat-Blanc’s responsibility, on the exploration and calibration of cell simulation models. The internship is planned for 2027.",
+    "url": "#/projects/calisicell",
+    "link_label": "About CalISiCell",
+    "title_fr": "CalISiCell — sujet de stage de master",
+    "period_fr": "2027 · prévu",
+    "institution_fr": "IRIT · REVA et SMAC",
+    "description_fr": "Sujet de stage élaboré avec David Bernard, sous la responsabilité de Sylvain Cussat-Blanc, sur l’exploration et la calibration de modèles de simulation cellulaire. Stage envisagé en 2027.",
+    "link_label_fr": "Découvrir CalISiCell"
+  },
+  {
+    "title": "MARIO — Master’s research project (TER)",
+    "period": "2025–2026",
+    "institution": "Université Grenoble Alpes · Master MIASHS, Informatics and Cognition",
+    "description": "Technical supervision of Alain Karapetian, Enzo Vigne and Timéo Raphoz on a software project for implementing multi-agent systems independently of programming languages. Academic supervision by Jean-Paul Jamont.",
+    "url": "https://github.com/alkalain/MARIO",
+    "link_label": "MARIO on GitHub",
+    "title_fr": "MARIO — travail d’étude et de recherche de master",
+    "institution_fr": "Université Grenoble Alpes · Master MIASHS, informatique et cognition",
+    "description_fr": "Encadrement technique d’Alain Karapetian, Enzo Vigne et Timéo Raphoz sur un logiciel pour systèmes multi-agents indépendant du langage. Encadrement académique par Jean-Paul Jamont.",
+    "link_label_fr": "MARIO sur GitHub"
+  },
+  {
+    "title": "Master’s research projects in cybersecurity",
+    "period": "",
+    "institution": "",
+    "description": "Supervision of Master’s-level research topics in cybersecurity.",
+    "url": "#/research",
+    "link_label": "Related research interests",
+    "title_fr": "Sujets de recherche de master en cybersécurité",
+    "description_fr": "Encadrement de sujets de recherche en cybersécurité au niveau master.",
+    "link_label_fr": "Thèmes de recherche associés"
+  },
+  {
+    "title": "Student projects in cyberdefence",
+    "period": "2023–2025",
+    "institution": "Université Grenoble Alpes · Valence",
+    "description": "Supervision of student groups working on industry-driven cyberdefence projects.",
+    "url": "local:manuscript",
+    "link_label": "Related research: PhD thesis",
+    "title_fr": "Projets étudiants en cyberdéfense",
+    "institution_fr": "Université Grenoble Alpes · Valence",
+    "description_fr": "Encadrement de groupes d’étudiants sur des projets de cyberdéfense en lien avec l’industrie.",
+    "link_label_fr": "Recherche associée : thèse"
+  }
+]

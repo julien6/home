@@ -1,0 +1,87 @@
+[
+  {
+    "category": "Positions",
+    "period": "2026–present",
+    "title": "Postdoctoral researcher",
+    "institution": "IRIT · SMAC · Université Toulouse Capitole",
+    "description": "Research on multi-agent systems, world models and surrogate models, including contributions to the ANR MIMICO project.",
+    "title_fr": "Chercheur postdoctoral",
+    "institution_fr": "IRIT · SMAC · Université Toulouse Capitole",
+    "period_fr": "2026–aujourd’hui",
+    "description_fr": "Recherche sur les systèmes multi-agents, les modèles du monde et les modèles de substitution, notamment dans le cadre du projet ANR MIMICO."
+  },
+  {
+    "category": "Positions",
+    "period": "2026",
+    "title": "Postdoctoral researcher",
+    "institution": "SnT · University of Luxembourg",
+    "description": "Research on multi-agent learning and neuro-symbolic AI, including work with Thales Cyber Solutions on external attack surface management.",
+    "title_fr": "Chercheur postdoctoral",
+    "institution_fr": "SnT · Université du Luxembourg",
+    "description_fr": "Recherche en apprentissage multi-agent et IA neuro-symbolique, avec notamment des travaux sur la gestion de la surface d’attaque externe avec Thales Cyber Solutions."
+  },
+  {
+    "category": "Positions",
+    "period": "2022–2025",
+    "title": "Doctoral researcher",
+    "institution": "LCIS · Université Grenoble Alpes · Thales Land & Air Systems",
+    "description": "CIFRE PhD on multi-agent organisations, reinforcement learning and cyberdefence; applied research in a radar and satellite context.",
+    "title_fr": "Doctorant",
+    "institution_fr": "LCIS · Université Grenoble Alpes · Thales Land & Air Systems",
+    "description_fr": "Thèse CIFRE sur les organisations multi-agents, l’apprentissage par renforcement et la cyberdéfense ; recherche appliquée dans un contexte radar et satellite."
+  },
+  {
+    "category": "Positions",
+    "period": "2021–2022",
+    "title": "Research engineer",
+    "institution": "Thales Land & Air Systems",
+    "description": "Multi-agent modelling of cyber environments and anomaly detection.",
+    "title_fr": "Ingénieur de recherche",
+    "description_fr": "Modélisation multi-agents des environnements cyber et détection d’anomalies."
+  },
+  {
+    "category": "Positions",
+    "period": "2020–2021",
+    "title": "Software and research engineer",
+    "institution": "Atos",
+    "description": "Software development for the supervision and automation of ground-control infrastructure, on assignment for CNES.",
+    "title_fr": "Ingénieur logiciel et recherche",
+    "description_fr": "Développement logiciel pour la supervision et l’automatisation d’infrastructures de contrôle au sol, en mission pour le CNES."
+  },
+  {
+    "category": "Education",
+    "period": "2022–2025",
+    "title": "PhD in Computer Science",
+    "institution": "Université Grenoble Alpes",
+    "description": "Thesis: On the Organization of a Cyberdefence Multi-Agent System, defended on 17 November 2025.",
+    "url": "local:manuscript",
+    "link_label": "Read the thesis",
+    "category_fr": "Formation",
+    "title_fr": "Doctorat en informatique",
+    "institution_fr": "Université Grenoble Alpes",
+    "description_fr": "Thèse : De l’organisation d’un système multi-agent de cyberdéfense, soutenue le 17 novembre 2025.",
+    "link_label_fr": "Lire la thèse"
+  },
+  {
+    "category": "Education",
+    "period": "",
+    "title": "Engineering degree in Computer Science",
+    "institution": "INSA Rennes",
+    "description": "Specialization in computer science and cybersecurity.",
+    "category_fr": "Formation",
+    "title_fr": "Diplôme d’ingénieur en informatique",
+    "institution_fr": "INSA Rennes",
+    "description_fr": "Spécialisation en informatique et cybersécurité."
+  },
+  {
+    "category": "Education",
+    "period": "2019",
+    "title": "Exchange semester in Computer Engineering",
+    "institution": "École de Technologie Supérieure, Montréal",
+    "description": "",
+    "category_fr": "Formation",
+    "title_fr": "Semestre d’échange en génie informatique",
+    "institution_fr": "École de technologie supérieure, Montréal",
+    "description_fr": ""
+  }
+]

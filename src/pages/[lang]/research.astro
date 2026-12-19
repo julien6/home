@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { languages, localized, pagePath, withBase } from '../../lib/site.js';
+import themes from '../../content/research.json';
+import publications from '../../content/publications.json';
+import profile from '../../content/profile.json';
+
+export const getStaticPaths = () => languages.map(lang => ({params:{lang}}));
+const {lang} = Astro.params;
+const fr = lang === 'fr';
+const p = localized(profile, lang);
+const title = fr ? 'Recherche' : 'Research';
+const publication = id => publications.find(item => item.id === id);
+const publicationUrl = id => `${pagePath(lang, 'publications')}#${encodeURIComponent(id)}`;
+const selected = ['aamas-explainability-2025', 'jaamas-mamad-2026', 'jfsma-world-models-2026']
+  .map(publication).filter(Boolean);
+---
+<Layout {lang} {title} description={p.about}>
+<section class="section academic-page research-page">
+  <h1>{title}</h1>
+  <p class="lead">{fr
+    ? 'Comment concevoir des systèmes qui apprennent à agir collectivement, tout en permettant de comprendre et de contrôler leurs décisions ?'
+    : 'How can we design systems that learn to act collectively while making their decisions easier to understand and control?'}</p>
+  <p>{fr
+    ? 'Mes recherches associent apprentissage par renforcement multi-agent, connaissances symboliques et simulation. J’étudie la manière dont des agents peuvent apprendre à se coordonner, comment leurs comportements peuvent être analysés, et comment les modèles qui prédisent leur environnement peuvent soutenir cet apprentissage.'
+    : 'My research brings together multi-agent reinforcement learning, symbolic knowledge and simulation. I study how agents can learn to coordinate, how their behaviour can be analysed, and how predictive models of their environment can support learning.'}</p>
+
+  <h2>{fr ? 'Axes de recherche' : 'Research areas'}</h2>
+  <div class="research-areas">{themes.map(raw => {
+    const item = localized(raw, lang);
+    return <article><h3>{item.title}</h3><p>{item.description}</p></article>;
+  })}</div>
+
+  <h2>{fr ? 'Contributions scientifiques' : 'Research contributions'}</h2>
+  <article class="research-contribution">
+    <h3>{fr ? 'Organiser et comprendre l’apprentissage collectif' : 'Organising and understanding collective learning'}</h3>
+    <p>{fr
+      ? 'MOISE+MARL associe les rôles, missions et objectifs d’un modèle organisationnel à l’apprentissage par renforcement multi-agent. Des mécanismes guident les agents et l’analyse de leurs trajectoires aide à comparer l’organisation souhaitée aux comportements observés. Ces travaux ont notamment été présentés à AAMAS 2025 et distingués aux JFSMA 2025.'
+      : 'MOISE+MARL combines roles, missions and goals from an organisational model with multi-agent reinforcement learning. Guidance mechanisms influence learning, while trajectory analysis helps compare the intended organisation with observed behaviour. This work was presented at AAMAS 2025 and received a best paper award at JFSMA 2025.'}</p>
+    <p class="research-links"><a href={publicationUrl('aamas-explainability-2025')}>AAMAS 2025</a><a href={pagePath(lang, 'projects/moise-marl')}>{fr ? 'Méthode et logiciel MOISE+MARL' : 'MOISE+MARL method and software'}</a></p>
+  </article>
+  <article class="research-contribution">
+    <h3>{fr ? 'Assister la conception de systèmes multi-agents' : 'Assisting the design of multi-agent systems'}</h3>
+    <p>{fr
+      ? 'La méthode MAMAD relie la modélisation de l’environnement, l’apprentissage guidé par une organisation et l’analyse des comportements. Elle vise à aider les concepteurs à étudier les solutions produites et leurs contraintes, avec des applications notamment en cyberdéfense et aux infrastructures numériques.'
+      : 'The MAMAD method connects environment modelling, organisation-guided learning and behaviour analysis. It aims to help designers examine candidate systems and their constraints, with applications including cyberdefence and digital infrastructures.'}</p>
+    <p class="research-links"><a href={publicationUrl('jaamas-mamad-2026')}>{fr ? 'Article de revue · 2026' : 'Journal article · 2026'}</a><a href={pagePath(lang, 'projects/mamad')}>{fr ? 'Projet MAMAD' : 'MAMAD project'}</a><a href={pagePath(lang, 'projects/cybmasde')}>{fr ? 'Plateforme CybMASDE' : 'CybMASDE platform'}</a></p>
+  </article>
+  <article class="research-contribution">
+    <h3>{fr ? 'Intégrer des connaissances aux modèles du monde' : 'Integrating knowledge into world models'}</h3>
+    <p>{fr
+      ? 'Un modèle du monde apprend à prédire l’évolution d’un environnement à partir d’observations et d’actions. J’étudie ces modèles depuis plusieurs années ; avec Jean-Paul Jamont, j’ai examiné différentes façons d’y intégrer des connaissances symboliques pour des systèmes multi-agents. L’évaluation présentée aux JFSMA 2026 porte sur la fidélité des prédictions et leur cohérence dans les environnements étudiés.'
+      : 'A world model learns to predict how an environment evolves from observations and actions. I have studied these models for several years; with Jean-Paul Jamont, I examined ways to incorporate symbolic knowledge into world models for multi-agent systems. The evaluation presented at JFSMA 2026 examines prediction accuracy and consistency in the environments studied.'}</p>
+    <p class="research-links"><a href={publicationUrl('jfsma-world-models-2026')}>JFSMA 2026</a><a href={pagePath(lang, 'projects/ns-mawm')}>{fr ? 'Cadre NS-MAWM' : 'NS-MAWM framework'}</a></p>
+  </article>
+
+  <h2>{fr ? 'Projets et terrains' : 'Projects and applications'}</h2>
+  <p>{fr
+    ? 'À l’IRIT, je contribue au projet ANR MIMICO sur l’exploration et la calibration de simulations à base d’agents. Avec Sylvain Cussat-Blanc et David Bernard, je travaille également sur CalISiCell et l’utilisation d’algorithmes génétiques pour calibrer des simulations cellulaires.'
+    : 'At IRIT, I contribute to the ANR MIMICO project on the exploration and calibration of agent-based simulations. With Sylvain Cussat-Blanc and David Bernard, I also work on CalISiCell and the use of genetic algorithms to calibrate cellular simulations.'}</p>
+  <p>{fr
+    ? 'Je participe à l’encadrement scientifique de travaux doctoraux dans le cadre de FLOMAS, chaire MIAI Grenoble Alpes consacrée aux systèmes multi-agents et à l’apprentissage.'
+    : 'I participate in the scientific supervision of doctoral research within FLOMAS, a MIAI Grenoble Alpes chair on multi-agent systems and learning.'}</p>
+  <p>{fr
+    ? 'Mes travaux s’appuient aussi sur une thèse CIFRE avec Thales Land & Air Systems, notamment dans le contexte de données radar et satellite, puis sur une collaboration avec Thales Cyber Solutions au Luxembourg autour de la gestion de surface d’attaque externe. Un sujet de stage IRIT–ANITI–Airbus, prévu en 2027, explore les modèles du monde pour la prévision de production des prairies.'
+    : 'My work also builds on a CIFRE PhD with Thales Land & Air Systems, including research in the context of radar and satellite data, followed by a collaboration with Thales Cyber Solutions in Luxembourg on external attack surface management. An IRIT–ANITI–Airbus internship topic planned for 2027 explores world models for grassland production forecasting.'}</p>
+  <p class="research-links"><a href={pagePath(lang,'projects/mimico')}>MIMICO</a><a href={pagePath(lang,'projects/calisicell')}>CalISiCell</a><a href={pagePath(lang,'projects/flomas')}>FLOMAS</a><a href={pagePath(lang,'projects/alias')}>Thales Cyber Solutions</a><a href={pagePath(lang,'projects/ai4env-worldmodels')}>{fr ? 'Sujet de stage Airbus' : 'Airbus internship topic'}</a><a href={pagePath(lang,'projects')}>{fr ? 'Tous les projets' : 'All projects'} →</a></p>
+
+  <h2>{fr ? 'Questions pour la suite' : 'Questions for future research'}</h2>
+  <p>{fr
+    ? 'Ces travaux ouvrent un programme à l’interface de l’apprentissage, de la modélisation et de la décision collective. Parmi les questions que je souhaite explorer :'
+    : 'This work opens a research programme at the intersection of learning, modelling and collective decision-making. Questions I want to explore include:'}</p>
+  <ul>
+    <li>{fr ? 'Comment intégrer des connaissances partielles ou imparfaites dans des modèles du monde multi-agents ?' : 'How can partial or imperfect knowledge be incorporated into multi-agent world models?'}</li>
+    <li>{fr ? 'Dans quelles conditions ces modèles améliorent-ils effectivement les décisions apprises, au regard de leur coût et de leurs erreurs ?' : 'When do these models actually improve learned decisions, given their cost and errors?'}</li>
+    <li>{fr ? 'Comment comparer les règles prévues par un concepteur aux comportements observés et rendre leurs écarts compréhensibles ?' : 'How can designers compare intended rules with observed behaviour and understand the differences?'}</li>
+  </ul>
+  <p>{fr
+    ? 'Ces questions demandent de mesurer à la fois la précision des modèles, le comportement des agents, le coût de calcul et les limites des évaluations. Elles constituent des perspectives de recherche, distinctes des résultats déjà publiés.'
+    : 'Addressing these questions requires measuring model accuracy, agent behaviour, computational cost and the limits of each evaluation. They are directions for future research, distinct from results already published.'}</p>
+
+  <h2>{fr ? 'Publications choisies' : 'Selected publications'}</h2>
+  <ol class="research-publications">{selected.map(item => <li><a href={publicationUrl(item.id)}>{item.title}</a>. {item.venue}{item.venue.includes(String(item.year)) ? '' : `, ${item.year}`}.</li>)}</ol>
+  <p class="research-links"><a href={pagePath(lang, 'publications')}>{fr ? 'Toutes les publications' : 'All publications'} →</a><a href={withBase('documents/manuscript.pdf')}>{fr ? 'Lire ma thèse' : 'Read my PhD thesis'} ↗</a></p>
+</section>
+</Layout>
+<style>
+  .research-page { max-width: 860px; }
+  .research-page .lead { max-width: 760px; }
+  .research-page h2 { margin-top: 40px; }
+  .research-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 32px; }
+  .research-areas h3, .research-contribution h3 { font-size: 16px; line-height: 1.4; margin: 18px 0 6px; }
+  .research-areas p, .research-contribution p { margin-top: 0; }
+  .research-contribution { padding: 2px 0 10px; border-bottom: 1px solid #e7ecee; }
+  .research-contribution:last-of-type { border: 0; }
+  .research-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; }
+  .research-publications { padding-left: 22px; }
+  @media (max-width: 650px) { .research-areas { grid-template-columns: 1fr; gap: 0; } }
+</style>

@@ -1,0 +1,114 @@
+[
+  {
+    "title": "Databases",
+    "period": "2027 · planned",
+    "institution": "Toulouse School of Economics, Université Toulouse Capitole · Master 1",
+    "description": "Lectures and tutorials taught in English, shared with Giorgia Nadizar; scheduling is being finalized.",
+    "url": "",
+    "title_fr": "Bases de données",
+    "period_fr": "2027 · prévu",
+    "institution_fr": "Toulouse School of Economics, Université Toulouse Capitole · Master 1",
+    "description_fr": "Cours et travaux dirigés en anglais, partagés avec Giorgia Nadizar ; calendrier en cours de finalisation."
+  },
+  {
+    "title": "Introduction to databases",
+    "period": "2027 · planned",
+    "institution": "Université Toulouse Capitole · L2 AES",
+    "description": "Tutorials in database fundamentals, scheduled for the second semester.",
+    "url": "",
+    "title_fr": "Introduction aux bases de données",
+    "period_fr": "2027 · prévu",
+    "institution_fr": "Université Toulouse Capitole · L2 AES",
+    "description_fr": "Travaux dirigés sur les bases de données, prévus au second semestre."
+  },
+  {
+    "title": "Deep Learning",
+    "period": "2026–2027",
+    "institution": "Université Toulouse Capitole · Master 2 MIAGE, parcours IDA",
+    "description": "Tutorials in 2026; a lecture is scheduled in January 2027.",
+    "url": "",
+    "title_fr": "Apprentissage profond",
+    "institution_fr": "Université Toulouse Capitole · Master 2 MIAGE, parcours IDA",
+    "description_fr": "Travaux dirigés en 2026 ; un cours magistral est prévu en janvier 2027."
+  },
+  {
+    "title": "Functional programming — ILU1 (KINXIL11)",
+    "period": "2026",
+    "institution": "Université Toulouse III – Paul Sabatier",
+    "description": "Practical classes in functional programming.",
+    "url": "",
+    "title_fr": "Programmation fonctionnelle — ILU1 (KINXIL11)",
+    "institution_fr": "Université Toulouse III – Paul Sabatier",
+    "description_fr": "Travaux pratiques de programmation fonctionnelle."
+  },
+  {
+    "title": "Modelling, design and collaborative development — MCDC (KINX7AA1)",
+    "period": "2026",
+    "institution": "Université Toulouse III – Paul Sabatier · Master 1 Computer Science",
+    "description": "Practical classes in the MCDC teaching unit for Master 1 students; Design Patterns tutorials were also scheduled in autumn 2026.",
+    "url": "https://www.utoulouse.fr/syllabus/2627_SYL_M1_INF_IAFA.pdf",
+    "title_fr": "Modélisation, conception et développement collaboratif — MCDC (KINX7AA1)",
+    "institution_fr": "Université Toulouse III – Paul Sabatier · Master 1 informatique",
+    "description_fr": "Travaux pratiques de l’unité MCDC ; des TD de design patterns étaient également prévus à l’automne 2026."
+  },
+  {
+    "title": "Operating systems — 3AMIN333",
+    "period": "2024–2025",
+    "institution": "Grenoble INP – Esisar, Université Grenoble Alpes · Third-year engineering students",
+    "description": "Tutorials and practical classes on operating systems, systems programming, processes and memory; student support and assessment.",
+    "url": "https://chamilo.grenoble-inp.fr/courses/ESISAR3AMIN333/document/site/index.html",
+    "title_fr": "Systèmes d’exploitation — 3AMIN333",
+    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Troisième année ingénieur",
+    "description_fr": "TD et TP sur les systèmes d’exploitation, la programmation système, les processus et la mémoire ; accompagnement et évaluation."
+  },
+  {
+    "title": "Operating systems — 3AMOS302",
+    "period": "2023–2024",
+    "institution": "Grenoble INP – Esisar, Université Grenoble Alpes · Third-year engineering students",
+    "description": "Practical classes in operating systems, including technical support and review of student work.",
+    "url": "https://esisar.grenoble-inp.fr/fr/formation/syst-egrave-mes-d-exploitation-3amos302",
+    "title_fr": "Systèmes d’exploitation — 3AMOS302",
+    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Troisième année ingénieur",
+    "description_fr": "Travaux pratiques de systèmes d’exploitation et accompagnement des étudiants."
+  },
+  {
+    "title": "Cybersecurity conferences and technology monitoring — 5AMPX511",
+    "period": "2023–2024",
+    "institution": "Grenoble INP – Esisar, Université Grenoble Alpes · Master’s level",
+    "description": "Supervision of a student project involving technology monitoring, presentations and discussion of cybersecurity topics.",
+    "url": "https://esisar.grenoble-inp.fr/fr/formation/conferences-et-veille-technologique-en-cybersecurite-5ampx511",
+    "title_fr": "Conférences et veille technologique en cybersécurité — 5AMPX511",
+    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Niveau master",
+    "description_fr": "Accompagnement d’un projet étudiant de veille technologique et de présentations en cybersécurité."
+  },
+  {
+    "title": "System administration and virtualization fundamentals",
+    "period": "2022–2023",
+    "institution": "IUT de Valence, Université Grenoble Alpes · Networks and Telecommunications, first year",
+    "description": "Tutorials and practical work in system administration and virtualization.",
+    "url": "",
+    "title_fr": "Administration système et fondamentaux de la virtualisation",
+    "institution_fr": "IUT de Valence, Université Grenoble Alpes · Réseaux et télécommunications, première année",
+    "description_fr": "TD et TP d’administration système et de virtualisation."
+  },
+  {
+    "title": "Information structuring and processing",
+    "period": "2024–2025",
+    "institution": "IUT de Valence, Université Grenoble Alpes · Business Administration, first year",
+    "description": "Tutorials and practical work on structuring data and processing information.",
+    "url": "",
+    "title_fr": "Structuration et traitement de l’information",
+    "institution_fr": "IUT de Valence, Université Grenoble Alpes · Gestion des entreprises, première année",
+    "description_fr": "TD et TP sur la structuration des données et le traitement de l’information."
+  },
+  {
+    "title": "Systems programming",
+    "period": "2024–2025",
+    "institution": "IUT de Valence, Université Grenoble Alpes · Computer Science, second year",
+    "description": "Tutorials and practical classes on processes, memory and system calls.",
+    "url": "https://raievskc.gitlab.io/enseignement/BUTInfo/OS/OSBUTInfo.html",
+    "title_fr": "Programmation système",
+    "institution_fr": "IUT de Valence, Université Grenoble Alpes · Informatique, deuxième année",
+    "description_fr": "TD et TP sur les processus, la mémoire et les appels système."
+  }
+]

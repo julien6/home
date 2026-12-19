@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Home from '../components/Home.astro';
+import { basePath } from '../lib/site.js';
+---
+<Layout lang="en" title="Home"><Home lang="en" /></Layout>
+<script is:inline data-base={basePath}>
+  const base = document.currentScript.dataset.base;
+  const hash = location.hash;
+  const legacy = hash.startsWith('#/') ? hash.slice(2) : ['research','publications','projects','teaching','supervision','news','contact'].includes(hash.slice(1)) ? hash.slice(1) : '';
+  if (legacy && /^[a-z0-9/-]+$/i.test(legacy)) location.replace(base + 'en/' + legacy.replace(/^\/+|\/+$/g, '') + '/');
+</script>

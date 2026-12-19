@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { languages, withBase, pagePath } from '../../lib/site.js';
+import { mergePublications } from '../../lib/publications.js';
+import manual from '../../content/publications.json';
+import catalog from '../../content/catalog.json';
+import scholar from '../../content/scholar.json';
+import profile from '../../content/profile.json';
+import projects from '../../content/projects.json';
+export const getStaticPaths = () => languages.map(lang => ({params:{lang}}));
+const {lang} = Astro.params; const fr = lang === 'fr';
+const papers = mergePublications(manual,catalog,scholar).sort((a,b) => (b.year || 0) - (a.year || 0));
+const resolveUrl = v => v === 'local:jfsma' ? withBase('documents/jfsma_2026.pdf') : v;
+const typeLabels = {'International Conference':'Conférence internationale','National Conference':'Conférence nationale','International Journal':'Revue internationale','National Journal':'Revue nationale','International Workshop':'Atelier international','National Workshop':'Atelier national'};
+const categories = [...new Set(papers.map(p => p.type).filter(Boolean))].sort();
+const label = type => fr ? (typeLabels[type] || type) : type;
+const statusLabels = {'Accepted · Full paper':'Accepté · article long', 'Conference abstract':'Résumé de conférence', 'Best paper award':'Prix du meilleur article', 'Publication year to verify':'Année de publication à vérifier'};
+---
+<Layout {lang} title="Publications" description={fr ? "Publications de Julien Soulé sur les systèmes multi-agents, l’IA et la cyberdéfense." : "Julien Soulé’s publications on multi-agent systems, AI and cyberdefence."}>
+<section class="section academic-page">
+  <h1>Publications</h1>
+  <p class="bibliography-links"><a href={profile.scholar}>Google Scholar</a> <a href={profile.dblp}>DBLP</a> <a href={profile.hal}>HAL</a> <a href={profile.orcid}>ORCID</a> <a href={profile.researchgate}>ResearchGate</a></p>
+  <div class="filters" hidden><label>{fr ? 'Rechercher' : 'Search'} <input type="search" id="publication-search" autocomplete="off" /></label><label>{fr ? 'Type' : 'Type'} <select id="publication-type"><option value="">{fr ? 'Tous les types' : 'All types'}</option>{categories.map(type => <option value={type}>{label(type)}</option>)}</select></label></div>
+  <p class="filter-count" role="status" aria-live="polite"></p>
+  <div class="table-scroll"><table class="publications-table"><thead><tr><th scope="col" aria-sort="descending"><button data-sort="year">{fr ? 'Année' : 'Year'} <span aria-hidden="true">↓</span></button></th><th scope="col"><button data-sort="title">Publication <span aria-hidden="true">↕</span></button></th><th scope="col"><button data-sort="type">Type <span aria-hidden="true">↕</span></button></th></tr></thead><tbody>
+  {papers.map(p => <tr id={p.id} data-year={p.year || ''} data-title={p.title} data-type={p.type || ''} data-sort-type={p.type ? label(p.type) : ''} data-search={`${p.title} ${p.authors || ''} ${p.venue || ''} ${p.year || ''}`.toLowerCase()}><td>{p.year || '—'}</td><td><div class="paper-meta">{p.venue}{p.status && <span> · {fr ? (p.status_fr || statusLabels[p.status] || p.status) : p.status}</span>}</div><div class="paper-title">{p.url ? <a href={resolveUrl(p.url)}>{p.title}</a> : p.title}</div>{p.authors && <div class="paper-authors">{p.authors}</div>}<div class="paper-resources">{p.doi && <a href={`https://doi.org/${p.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//, '')}`}>DOI</a>}{p.pdf && <a href={resolveUrl(p.pdf)}>PDF</a>}{p.code && <a href={p.code}>Code</a>}{p.slides && <a href={p.slides}>{fr ? 'Diaporama' : 'Slides'}</a>}{p.bibtex && /^https?:/.test(p.bibtex) && <a href={p.bibtex}>BibTeX</a>}{(p.project_ids || []).map(id => {const project = projects.find(item => item.id === id); return project && <a href={pagePath(lang, `projects/${id}`)}>{fr ? (project.title_fr || project.title) : project.title}</a>;})}</div>{(p.summary || p.summary_fr) && <p class="paper-summary">{fr ? (p.summary_fr || p.summary) : (p.summary || p.summary_fr)}</p>}{p.bibtex && !/^https?:/.test(p.bibtex) && <details><summary>BibTeX</summary><pre class="bibtex">{p.bibtex}</pre></details>}</td><td>{p.type ? label(p.type) : (fr ? 'Non renseigné' : 'Not specified')}</td></tr>)}
+  </tbody></table></div>
+</section>
+</Layout>
+<script>
+  const table = document.querySelector('.publications-table');
+  if (table) {
+    const body = table.querySelector('tbody');
+    const search = document.querySelector('#publication-search');
+    const select = document.querySelector('#publication-type');
+    const status = document.querySelector('.filter-count');
+    document.querySelector('.filters').hidden = false;
+    let rows = [...body.querySelectorAll('tr')];
+    function filter() { let count = 0; const term = search.value.toLocaleLowerCase().trim(); rows.forEach(row => {const show = row.dataset.search.includes(term) && (!select.value || row.dataset.type === select.value); row.hidden = !show; if (show) count++;}); status.textContent = `${count} / ${rows.length}`; }
+    search.addEventListener('input', filter); select.addEventListener('change', filter);
+    table.querySelectorAll('th button').forEach(button => button.addEventListener('click', () => {
+      const th = button.closest('th'); const direction = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
+      table.querySelectorAll('th').forEach(cell => {cell.removeAttribute('aria-sort'); cell.querySelector('span').textContent = '↕';});
+      th.setAttribute('aria-sort', direction); button.querySelector('span').textContent = direction === 'ascending' ? '↑' : '↓';
+      rows.sort((a,b) => {const key=button.dataset.sort === 'type' ? 'sortType' : button.dataset.sort; const left=a.dataset[key], right=b.dataset[key]; if(!left && !right) return 0; if(!left) return 1; if(!right) return -1; const value=button.dataset.sort === 'year' ? Number(left)-Number(right) : left.localeCompare(right, document.documentElement.lang, {sensitivity:'base'}); return direction === 'ascending' ? value : -value;});
+      rows.forEach(row => body.appendChild(row)); filter();
+    }));
+  }
+</script>

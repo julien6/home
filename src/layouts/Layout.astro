@@ -1,0 +1,71 @@
+---
+import profile from '../content/profile.json';
+import irit from '../assets/logos/irit.png';
+import capitole from '../assets/logos/capitole.jpg';
+import thales from '../assets/logos/thales_logo.png';
+import snt from '../assets/logos/snt.png';
+import '../portfolio.css';
+import '../styles/site.css';
+import '../styles/academic.css';
+import { pagePath, withBase, basePath, isPreview, t } from '../lib/site.js';
+const { lang = 'en', title, description = lang === 'fr' ? 'Recherche en systèmes multi-agents, apprentissage et intelligence artificielle.' : 'Research in multi-agent systems, learning and artificial intelligence.' } = Astro.props;
+const navigation = [
+  {label: lang === 'fr' ? 'Recherche' : 'Research', links: ['home', 'research', 'publications', 'projects']},
+  {label: lang === 'fr' ? 'Vie académique' : 'Academic life', links: ['teaching', 'supervision', 'talks', 'service', 'awards']},
+  {label: lang === 'fr' ? 'Parcours' : 'Profile', links: ['cv', 'news', 'contact']}
+];
+const path = Astro.url.pathname;
+const section = path.replace(basePath, '').replace(/^(en|fr)\/?/, '');
+const active = section.split('/')[0] || 'home';
+const counterpart = pagePath(lang === 'fr' ? 'en' : 'fr', section);
+const canonical = new URL(path, Astro.site);
+const logos = [
+  { name: 'IRIT', href: 'https://www.irit.fr/', image: irit, className:'logo-irit' },
+  { name: 'Université Toulouse Capitole', href: 'https://www.ut-capitole.fr/', image: capitole },
+  { name: 'Thales', href: 'https://www.thalesgroup.com/', image: thales },
+  { name: 'SnT, University of Luxembourg', href: 'https://www.uni.lu/snt-en/', image: snt, className:'logo-snt' }
+];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#254b3b" />
+  <meta name="description" content={description} />
+  {isPreview && <meta name="robots" content="noindex, nofollow" />}
+  <link rel="icon" href={withBase('favicon.ico')} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="en" href={new URL(pagePath('en', section), Astro.site)} />
+  <link rel="alternate" hreflang="fr" href={new URL(pagePath('fr', section), Astro.site)} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={`${title} | ${profile.name}`} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <title>{title} | {profile.name}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">{t(lang, 'skip')}</a>
+  <div class="site-layout">
+    <header class="site-header"><div class="header-inner">
+      <a class="brand" href={pagePath(lang)}>{profile.name}</a>
+      <nav class="desktop-navigation" aria-label={t(lang,'menu')}>
+        {navigation.map(group => <div class="nav-group"><p class="nav-group-label">{group.label}</p><div class="nav-group-links">{group.links.map(key => <a href={pagePath(lang, key === 'home' ? '' : key)} aria-current={active === key ? 'page' : undefined} class:list={{ active: active === key }}>{t(lang,key)}</a>)}</div></div>)}
+      </nav>
+      <details class="mobile-navigation"><summary>Menu</summary><nav aria-label={t(lang,'menu')}>
+        {navigation.map(group => <div class="nav-group"><p class="nav-group-label">{group.label}</p><div class="nav-group-links">{group.links.map(key => <a href={pagePath(lang, key === 'home' ? '' : key)} aria-current={active === key ? 'page' : undefined} class:list={{ active: active === key }}>{t(lang,key)}</a>)}</div></div>)}
+      </nav></details>
+      <div class="language-switch" role="group" aria-label={t(lang, 'language')}>
+        <a href={counterpart} hreflang={lang === 'fr' ? 'en' : 'fr'} lang={lang === 'fr' ? 'en' : 'fr'} aria-label={lang === 'fr' ? 'View this page in English' : 'Lire cette page en français'}>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <span>{lang === 'fr' ? 'English' : 'Français'}</span>
+        </a>
+      </div>
+    </div></header>
+    <div class="site-content">
+      <main id="main"><slot /></main>
+      <footer><div class="organization-section" aria-label={lang === 'fr' ? 'Organisations' : 'Organizations'}><div class="organizations">{logos.map(logo => <a href={logo.href} aria-label={logo.name}><img src={logo.image.src} alt={logo.name} class={logo.className} loading="lazy" /></a>)}</div></div><div class="footer-inner"><span>© {new Date().getFullYear()} {profile.name}</span><a href={`mailto:${profile.email}`}>{profile.email}</a><a href={pagePath(lang)}>{t(lang, 'home')}</a></div></footer>
+    </div>
+  </div>
+</body>
+</html>

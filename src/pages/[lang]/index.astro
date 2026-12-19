@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Home from '../../components/Home.astro';
+import { languages, t } from '../../lib/site.js';
+export function getStaticPaths() { return languages.map(lang => ({ params: { lang } })); }
+const { lang } = Astro.params;
+---
+<Layout lang={lang} title={t(lang,'home')}><Home lang={lang} /></Layout>

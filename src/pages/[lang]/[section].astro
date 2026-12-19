@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ActivityList from '../../components/ActivityList.astro';
+import profile from '../../content/profile.json';
+import news from '../../content/news.json';
+import teaching from '../../content/teaching.json';
+import supervision from '../../content/supervision.json';
+import service from '../../content/service.json';
+import career from '../../content/career.json';
+import awards from '../../content/awards.json';
+import talks from '../../content/talks.json';
+import { languages, localized, pagePath, t, withBase } from '../../lib/site.js';
+export function getStaticPaths() { return languages.flatMap(lang => ['teaching','supervision','service','awards','talks','cv','news','contact'].map(section => ({params:{lang,section}}))); }
+const { lang, section } = Astro.params;
+const descriptions = {
+  teaching: ['Teaching activities in computer science, AI and cybersecurity.', 'Enseignements en informatique, intelligence artificielle et cybersécurité.'],
+  supervision: ['Supervision of doctoral research, internships and student projects.', 'Encadrement de travaux doctoraux, stages et projets étudiants.'],
+  service: ['Academic service, peer review and scientific outreach.', 'Responsabilités scientifiques, relecture et médiation.'],
+  awards: ['Research awards and distinctions.', 'Prix et distinctions scientifiques.'],
+  talks: ['Scientific talks and conference presentations.', 'Conférences, présentations et séminaires scientifiques.'],
+  cv: ['Academic career and education of Julien Soulé.', 'Parcours professionnel et formation de Julien Soulé.'],
+  news: ['Recent news from Julien Soulé’s research and academic work.', 'Actualités de recherche et activités académiques de Julien Soulé.'],
+  contact: ['Contact Julien Soulé about research and collaborations.', 'Contacter Julien Soulé pour une question ou une collaboration scientifique.'],
+};
+const description = descriptions[section][lang === 'fr' ? 1 : 0];
+const entries = {teaching, supervision, service, awards, talks};
+const sortedNews = [...news].sort((a,b) => b.date.localeCompare(a.date));
+const introductions = {
+  teaching: lang === 'fr' ? 'J’enseigne l’informatique à des publics variés, de la licence au master et en école d’ingénieur. Mes interventions associent exercices concrets, accompagnement des étudiants et, selon les cours, évaluation.' : 'I teach computer science to undergraduate, engineering and Master’s students, combining practical exercises with student guidance and, where applicable, assessment.',
+  supervision: lang === 'fr' ? 'Je participe à l’accompagnement de travaux doctoraux, de stages et de projets étudiants. Les rôles et les projets prévus sont précisés pour chaque activité.' : 'I contribute to the supervision of doctoral research, internships and student projects. Each entry describes my role and identifies planned work.',
+  talks: lang === 'fr' ? 'Séminaires et présentations pour partager et discuter mes recherches en systèmes multi-agents, apprentissage et simulation.' : 'Seminars and presentations sharing research on multi-agent systems, learning and simulation.',
+  service: lang === 'fr' ? 'Je contribue à la communauté scientifique par la relecture, l’organisation de rencontres et la médiation.' : 'I contribute to the research community through reviewing, scientific events and outreach.'
+};
+const teachingCurrent = teaching.filter(item => !(item.period || '').includes('planned'));
+const teachingPlanned = teaching.filter(item => (item.period || '').includes('planned'));
+---
+<Layout lang={lang} title={t(lang,section)} {description}><section class="section"><h1 class="page-title">{t(lang,section)}</h1>
+  {introductions[section] && <p class="section-intro">{introductions[section]}</p>}
+  {section === 'teaching' && <><h2 class="subheading">{lang === 'fr' ? 'Enseignements dispensés et en cours' : 'Teaching experience'}</h2><ActivityList items={teachingCurrent} lang={lang} /><h2 class="subheading">{lang === 'fr' ? 'Enseignements prévus' : 'Planned teaching'}</h2><ActivityList items={teachingPlanned} lang={lang} /></>}
+  {entries[section] && section !== 'teaching' && <ActivityList items={entries[section]} lang={lang} />}
+  {section === 'cv' && <><p>{lang === 'fr' ? 'Mon parcours associe recherche académique et collaboration industrielle, de la conception de systèmes multi-agents aux modèles du monde et à la simulation.' : 'My career combines academic research and industrial collaboration, from multi-agent systems design to world models and simulation.'}</p><p><a class="text-link" href={withBase('documents/cv-academique-julien-soule.pdf')}>{lang === 'fr' ? 'CV académique (PDF, français)' : 'Academic CV (PDF, French)'} ↗</a></p><p><a class="text-link" href={withBase('documents/cv-julien-soule-optimisation-ml.pdf')}>{lang === 'fr' ? 'CV recherche et industrie (PDF, français)' : 'Research and industry CV (PDF, French)'} ↗</a></p><p>{lang === 'fr' ? 'Voir aussi : ' : 'Explore: '}<a href={pagePath(lang,'research')}>{t(lang,'research')}</a> · <a href={pagePath(lang,'publications')}>{t(lang,'publications')}</a> · <a href={pagePath(lang,'teaching')}>{t(lang,'teaching')}</a> · <a href={pagePath(lang,'supervision')}>{t(lang,'supervision')}</a></p>{['Positions','Education'].map(category => <section><h2 class="subheading">{t(lang,category.toLowerCase())}</h2><ActivityList items={career.filter(item => item.category === category)} lang={lang} /></section>)}</>}
+  {section === 'news' && <div class="news-list">{sortedNews.map(original => {const item=localized(original,lang); return <article class="news-item"><time datetime={item.date}>{new Date(item.date + 'T12:00:00Z').toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB',{month:'short',year:'numeric',timeZone:'UTC'})}</time><p>{item.text}{lang === 'fr' && !item.text_fr && <small class="translation-note"> ({t(lang, 'untranslated')})</small>}</p></article>})}</div>}
+  {section === 'contact' && <p>{lang === 'fr' ? 'Pour échanger sur une recherche, une collaboration académique ou industrielle, vous pouvez me contacter à ' : 'For research discussions or academic and industrial collaborations, you can reach me at '}<a class="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>.</p>}
+</section></Layout>

@@ -1,0 +1,30 @@
+name: Update bibliographic sources
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Fetch and validate public sources
+        run: python3 scripts/sync_catalog.py
+      - name: Propose updates for review
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bibliography-sync
+          base: master
+          add-paths: src/content/catalog.json
+          commit-message: Update bibliographic source snapshots
+          title: Review bibliographic source updates
+          body: |
+            Review new or changed records before adding them to the public bibliography.
+            Imported records are candidates, not automatically published.
+            HAL may contain homonyms. Manual publications always take precedence.
+          delete-branch: true

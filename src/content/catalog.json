@@ -1,0 +1,130 @@
+{
+  "sources": {
+    "hal": {
+      "updated_at": "2026-12-19T10:13:54+00:00",
+      "publications": [
+        {
+          "id": "hal:hal-04280302",
+          "title": "Towards a Multi-Agent Simulation of Cyber-attackers and Cyber-defenders Battles",
+          "authors": "Julien Soulé, Michel Occello, Jean-Paul Jamont",
+          "venue": "IEEE System man and Cybernetics",
+          "year": 2023,
+          "url": "https://hal.science/hal-04280302v1",
+          "doi": "",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        },
+        {
+          "id": "hal:hal-04782245",
+          "title": "A MARL-Based Approach for Easing MAS Organization Engineering",
+          "authors": "Julien Soulé, Jean-Paul Jamont, Michel Occello, Louis-Marie Traonouez, Paul Théron",
+          "venue": "20th IFIP WG 12.5 International Conference Artificial Intelligence Applications and Innovations",
+          "year": 2024,
+          "url": "https://hal.science/hal-04782245v1",
+          "doi": "10.1007/978-3-031-63223-5_24",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        },
+        {
+          "id": "hal:hal-04840696",
+          "title": "Une Approche basée sur l'Apprentissage par Renforcement pour l'Ingénierie Organisationelle d'un SMA",
+          "authors": "Julien Soulé, Jean-Paul Jamont, Michel Occello, Louis-Marie Traonouez, Paul Théron",
+          "venue": "Trente-deuxièmes Journées Francophones sur les Systèmes Multi-Agents, JFSMA'24",
+          "year": 2024,
+          "url": "https://hal.science/hal-04840696v1",
+          "doi": "",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        },
+        {
+          "id": "hal:hal-04840721",
+          "title": "Un Outil pour la Conception de SMA par Apprentissage par Renforcement et Modélisation Organisationnelle",
+          "authors": "Julien Soulé, Jean-Paul Jamont, Michel Occello, Louis-Marie Traonouez, Paul Théron",
+          "venue": "rente-deuxièmes journées francophones sur les systèmes multi-agents, JFSMA'24",
+          "year": 2024,
+          "url": "https://hal.science/hal-04840721v1",
+          "doi": "",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        },
+        {
+          "id": "hal:hal-05470447",
+          "title": "An Organizationally-Oriented Approach to Enhancing Explainability and Control in Multi-Agent Reinforcement Learning",
+          "authors": "Julien Soulé, Jean-Paul Jamont, Michel Occello, Louis-Marie Traonouez, Paul Théron",
+          "venue": "AAMAS 2025",
+          "year": 2025,
+          "url": "https://hal.science/hal-05470447v1",
+          "doi": "",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        },
+        {
+          "id": "hal:hal-05653651",
+          "title": "Assisting multi-agent systems design with MOISE+ and MARL: The MAMAD method",
+          "authors": "Julien Soulé, Jean-Paul Jamont, Michel Occello, Louis-Marie Traonouez, Paul Théron",
+          "venue": "Autonomous Agents and Multi-Agent Systems",
+          "year": 2026,
+          "url": "https://hal.science/hal-05653651v1",
+          "doi": "10.1007/s10458-026-09740-0",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        },
+        {
+          "id": "hal:hal-05830409",
+          "title": "Innovative Approach Reveals How Receptors Control G Protein State Equilibria",
+          "authors": "Alexandre Bouyssou, Mélanie da Silva, Julien Soulé, Ludovic Fabre, Laurent Lamarque, Rémy Sounier, Thierry Durroux, Sébastien Granier, Thomas Roux, Elodie Dupuis, Eric Trinquet, Philippe Rondard, Jean‐philippe Pin",
+          "venue": "Advanced Science",
+          "year": 2026,
+          "url": "https://hal.science/hal-05830409v1",
+          "doi": "10.1002/advs.77969",
+          "type": "",
+          "status": "",
+          "source": "hal",
+          "source_ids": [],
+          "review_required": true
+        }
+      ]
+    },
+    "dblp": {
+      "updated_at": null,
+      "publications": []
+    },
+    "orcid": {
+      "updated_at": "2026-12-19T10:13:54+00:00",
+      "publications": [
+        {
+          "id": "orcid:217610956",
+          "title": "De l’organisation d’un système multi-agent de cyberdéfense",
+          "authors": "",
+          "venue": "",
+          "year": 2025,
+          "url": "https://doi.org/10.70675/045d2e31zb1bfz458bzbd4fze0c4a0626828",
+          "doi": "10.70675/045d2e31zb1bfz458bzbd4fze0c4a0626828",
+          "type": "",
+          "status": "",
+          "source": "orcid",
+          "source_ids": [],
+          "review_required": true
+        }
+      ]
+    }
+  }
+}

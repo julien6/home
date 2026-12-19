@@ -1,0 +1,190 @@
+settings:
+  content:
+    merge: true
+content:
+  - name: profile
+    label: Profil
+    type: file
+    path: src/content/profile.json
+    fields:
+      - { name: name, label: Nom, type: string }
+      - { name: role, label: Fonction (anglais), type: string }
+      - { name: role_fr, label: Fonction (français), type: string, required: false }
+      - { name: affiliation, label: Affiliation, type: string }
+      - { name: intro, label: Introduction (anglais), type: text }
+      - { name: intro_fr, label: Introduction (français), type: text, required: false }
+      - { name: about, label: Biographie (anglais), type: text }
+      - { name: about_fr, label: Biographie (français), type: text, required: false }
+      - { name: email, label: Email, type: string }
+      - { name: scholar, label: Google Scholar, type: string, required: false }
+      - { name: researchgate, label: ResearchGate, type: string, required: false }
+      - { name: dblp, label: DBLP, type: string, required: false }
+      - { name: hal, label: HAL, type: string, required: false }
+      - { name: orcid, label: ORCID, type: string, required: false }
+      - { name: github, label: GitHub, type: string }
+      - { name: linkedin, label: LinkedIn, type: string }
+  - name: news
+    label: Actualités
+    type: file
+    path: src/content/news.json
+    list: true
+    fields:
+      - { name: date, label: Date (AAAA-MM-JJ), type: string }
+      - { name: text, label: Texte (anglais), type: text }
+      - { name: text_fr, label: Texte (français), type: text, required: false }
+  - name: publications
+    label: Publications
+    type: file
+    path: src/content/publications.json
+    list: true
+    fields:
+      - { name: id, label: Identifiant stable (ne pas modifier), type: string }
+      - { name: title, label: Titre, type: string }
+      - { name: authors, label: Auteurs, type: string, required: false }
+      - { name: venue, label: Revue ou conférence, type: string, required: false }
+      - { name: type, label: Type de publication, type: string, required: false }
+      - { name: year, label: Année, type: number, required: false }
+      - { name: status, label: Statut ou distinction, type: string, required: false }
+      - { name: featured, label: Mettre en avant sur l’accueil, type: boolean, required: false }
+      - { name: summary, label: Résumé accessible (anglais), type: text, required: false }
+      - { name: summary_fr, label: Résumé accessible (français), type: text, required: false }
+      - { name: url, label: Lien principal, type: string, required: false }
+      - { name: doi, label: DOI ou URL DOI, type: string, required: false }
+      - { name: pdf, label: URL du PDF, type: string, required: false }
+      - { name: code, label: URL du code, type: string, required: false }
+      - { name: slides, label: URL de la présentation, type: string, required: false }
+      - { name: bibtex, label: BibTeX, type: text, required: false }
+      - { name: project_ids, label: Identifiants des projets associés, type: string, list: true, required: false }
+      - { name: source_ids, label: Identifiants bibliographiques associés, type: string, list: true, required: false }
+      - { name: legacy_reference, label: Référence d'origine, type: text, required: false }
+      - { name: source, label: Source, type: string, required: false }
+  - name: projects
+    label: Projets et logiciels
+    type: file
+    path: src/content/projects.json
+    list: true
+    fields:
+      - { name: id, label: Identifiant stable, type: string }
+      - { name: title, label: Nom, type: string }
+      - { name: title_fr, label: Nom (français), type: string, required: false }
+      - { name: category, label: Catégorie (research, methods ou applications), type: string, required: false }
+      - { name: featured, label: Mettre en avant sur l’accueil, type: boolean, required: false }
+      - { name: description, label: Résumé (anglais), type: text, required: false }
+      - { name: description_fr, label: Résumé (français), type: text, required: false }
+      - { name: detail, label: Présentation détaillée (anglais), type: text, required: false }
+      - { name: detail_fr, label: Présentation détaillée (français), type: text, required: false }
+      - { name: url, label: Site du projet ou dépôt, type: string, required: false }
+      - { name: link_label, label: Libellé du lien, type: string, required: false }
+      - { name: link_label_fr, label: Libellé du lien (français), type: string, required: false }
+      - { name: documentation, label: URL de la documentation, type: string, required: false }
+      - { name: role, label: Rôle (anglais), type: string, required: false }
+      - { name: role_fr, label: Rôle (français), type: string, required: false }
+      - { name: partners, label: Partenaires (anglais), type: string, required: false }
+      - { name: partners_fr, label: Partenaires (français), type: string, required: false }
+      - { name: period, label: Période, type: string, required: false }
+      - { name: period_fr, label: Période (français), type: string, required: false }
+      - { name: status, label: Statut (anglais), type: string, required: false }
+      - { name: status_fr, label: Statut (français), type: string, required: false }
+      - { name: outcome, label: Résultats (anglais), type: text, required: false }
+      - { name: outcome_fr, label: Résultats (français), type: text, required: false }
+  - name: teaching
+    label: Enseignements
+    type: file
+    path: src/content/teaching.json
+    list: true
+    fields:
+      - { name: title, label: Enseignement (anglais), type: string }
+      - { name: title_fr, label: Enseignement (français), type: string, required: false }
+      - { name: period, label: Période, type: string, required: false }
+      - { name: period_fr, label: Période (français), type: string, required: false }
+      - { name: institution, label: Établissement et niveau (anglais), type: string, required: false }
+      - { name: institution_fr, label: Établissement et niveau (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text, required: false }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+      - { name: url, label: Lien, type: string, required: false }
+  - name: supervision
+    label: Encadrements
+    type: file
+    path: src/content/supervision.json
+    list: true
+    fields:
+      - { name: title, label: Sujet (anglais), type: string }
+      - { name: title_fr, label: Sujet (français), type: string, required: false }
+      - { name: period, label: Période, type: string, required: false }
+      - { name: period_fr, label: Période (français), type: string, required: false }
+      - { name: institution, label: Établissement (anglais), type: string, required: false }
+      - { name: institution_fr, label: Établissement (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text, required: false }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+      - { name: url, label: Lien, type: string, required: false }
+      - { name: link_label, label: Libellé du lien (anglais), type: string, required: false }
+      - { name: link_label_fr, label: Libellé du lien (français), type: string, required: false }
+  - name: research
+    label: Axes de recherche
+    type: file
+    path: src/content/research.json
+    list: true
+    fields:
+      - { name: title, label: Thème (anglais), type: string }
+      - { name: title_fr, label: Thème (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+  - name: career
+    label: Curriculum Vitae
+    type: file
+    path: src/content/career.json
+    list: true
+    fields:
+      - { name: category, label: Catégorie (Positions ou Education), type: string }
+      - { name: category_fr, label: Catégorie (français), type: string, required: false }
+      - { name: period, label: Période, type: string }
+      - { name: period_fr, label: Période (français), type: string, required: false }
+      - { name: title, label: Poste ou diplôme (anglais), type: string }
+      - { name: title_fr, label: Poste ou diplôme (français), type: string, required: false }
+      - { name: institution, label: Établissement (anglais), type: string, required: false }
+      - { name: institution_fr, label: Établissement (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text, required: false }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+  - name: service
+    label: Activités scientifiques
+    type: file
+    path: src/content/service.json
+    list: true
+    fields:
+      - { name: title, label: Activité (anglais), type: string }
+      - { name: title_fr, label: Activité (français), type: string, required: false }
+      - { name: period, label: Période, type: string, required: false }
+      - { name: period_fr, label: Période (français), type: string, required: false }
+      - { name: institution, label: Rôle ou établissement (anglais), type: string, required: false }
+      - { name: institution_fr, label: Rôle ou établissement (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text, required: false }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+      - { name: url, label: Lien, type: string, required: false }
+  - name: talks
+    label: Présentations et séminaires
+    type: file
+    path: src/content/talks.json
+    list: true
+    fields:
+      - { name: title, label: Titre (anglais), type: string }
+      - { name: title_fr, label: Titre (français), type: string, required: false }
+      - { name: period, label: Date ou période, type: string, required: false }
+      - { name: institution, label: Événement (anglais), type: string, required: false }
+      - { name: institution_fr, label: Événement (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text, required: false }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+      - { name: url, label: Lien, type: string, required: false }
+  - name: awards
+    label: Prix et distinctions
+    type: file
+    path: src/content/awards.json
+    list: true
+    fields:
+      - { name: title, label: Prix (anglais), type: string }
+      - { name: title_fr, label: Prix (français), type: string, required: false }
+      - { name: period, label: Date ou période, type: string, required: false }
+      - { name: institution, label: Organisme (anglais), type: string, required: false }
+      - { name: institution_fr, label: Organisme (français), type: string, required: false }
+      - { name: description, label: Description (anglais), type: text, required: false }
+      - { name: description_fr, label: Description (français), type: text, required: false }
+      - { name: url, label: Lien, type: string, required: false }

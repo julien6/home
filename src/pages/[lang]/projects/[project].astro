@@ -1,0 +1,21 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { languages, localized, pagePath } from '../../../lib/site.js';
+import projects from '../../../content/projects.json';
+import publications from '../../../content/publications.json';
+export const getStaticPaths = () => languages.flatMap(lang => projects.map(project => ({params:{lang,project:project.id}})));
+const {lang, project: id} = Astro.params; const fr = lang === 'fr'; const item = localized(projects.find(p => p.id === id),lang);
+const title = item.title;
+const matches = {mamad:['MAMAD'], 'moise-marl':['organizationally-oriented','MOISE+MARL'],cybmasde:['Kubernetes Autoscaling','Multi-Agent Simulation'],gamax:['GAMAX:']};
+const related = publications.filter(p => (p.project_ids || []).includes(id) || (matches[id] || []).some(needle => p.title.toLowerCase().includes(needle.toLowerCase())));
+---
+<Layout {lang} {title} description={item.description}>
+<section class="section academic-page">
+  <p><a href={pagePath(lang,'projects')}>← {fr ? 'Tous les projets' : 'All projects'}</a></p>
+  <h1>{title}</h1><p class="lead">{item.description}</p><h2>{fr ? 'Présentation' : 'Overview'}</h2><p>{item.detail || item.description}</p>
+  {(item.role || item.partners || item.period || item.status) && <dl class="project-facts">{item.role && <><dt>{fr ? "Rôle" : "Role"}</dt><dd>{item.role}</dd></>}{item.partners && <><dt>{fr ? "Partenaires" : "Partners"}</dt><dd>{item.partners}</dd></>}{item.period && <><dt>{fr ? "Période" : "Period"}</dt><dd>{item.period}</dd></>}{item.status && <><dt>{fr ? "Statut" : "Status"}</dt><dd>{item.status}</dd></>}</dl>}
+  {item.outcome && <><h2>{fr ? "Résultats" : "Outcomes"}</h2><p>{item.outcome}</p></>}
+  {(item.url || item.documentation) && <><h2>{fr ? 'Ressources' : 'Resources'}</h2><ul>{item.url && <li><a href={item.url}>{item.link_label || (fr ? 'Lien du projet' : 'Project link')} ↗</a></li>}{item.documentation && <li><a href={item.documentation}>{fr ? 'Documentation' : 'Documentation'} ↗</a></li>}</ul></>}
+  {related.length > 0 && <><h2>{fr ? 'Publications associées' : 'Related publications'}</h2><ul>{related.map(p => <li><a href={`${pagePath(lang,'publications')}#${encodeURIComponent(p.id)}`}>{p.title}</a> ({p.year || '—'})</li>)}</ul></>}
+</section>
+</Layout>

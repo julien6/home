@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { languages, localized, pagePath } from '../../lib/site.js';
+import projects from '../../content/projects.json';
+export const getStaticPaths = () => languages.map(lang => ({params:{lang}}));
+const {lang} = Astro.params; const fr = lang === 'fr'; const title = fr ? 'Projets et logiciels' : 'Projects and software';
+const groups = [
+  {id:'research', title: fr ? 'Projets de recherche et collaborations' : 'Research projects and collaborations'},
+  {id:'methods', title: fr ? 'Méthodes et logiciels' : 'Methods and software'},
+  {id:'applications', title: fr ? 'Travaux appliqués' : 'Applied research'},
+  {id:'other', title: fr ? 'Autres projets' : 'Other projects'}
+];
+const known = new Set(groups.filter(g => g.id !== 'other').map(g => g.id));
+---
+<Layout {lang} {title} description={fr ? "Projets, méthodes et logiciels scientifiques de Julien Soulé." : "Research projects, methods and scientific software by Julien Soulé."}>
+<section class="section academic-page">
+  <h1>{title}</h1>
+  <p class="lead">{fr ? 'Des méthodes de recherche aux outils et applications, en collaboration avec des partenaires académiques et industriels.' : 'From research methods to software and applications, in collaboration with academic and industrial partners.'}</p>
+  {groups.map(group => {
+    const items = projects.filter(item => group.id === 'other' ? !known.has(item.category) : item.category === group.id);
+    return items.length > 0 && <section class="project-group"><h2>{group.title}</h2><div class="project-list">{items.map(raw => {const item = localized(raw,lang); return <article class="project"><h3><a href={pagePath(lang, `projects/${item.id}`)}>{item.title}</a></h3><p>{item.description}</p>{item.status && <p class="project-status">{item.status}</p>}</article>;})}</div></section>;
+  })}
+</section>
+</Layout>

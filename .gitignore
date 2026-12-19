@@ -22,3 +22,18 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Astro build output
+/dist/
+/.astro/
+
+# Python cache
+__pycache__/
+*.py[cod]
+# Dossiers de candidature et pièces personnelles : ne pas publier avec le site.
+/candidatures/
+
+# Formulaire de candidature FLOMAS : à conserver uniquement dans les archives privées.
+/src/editable-stuff/FLOMAS_LEFEVRE_BETTINELLI.pdf
+/public/documents/FLOMAS_LEFEVRE_BETTINELLI.pdf
+/public/static/media/FLOMAS_LEFEVRE_BETTINELLI.*.pdf

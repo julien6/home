@@ -141,7 +141,7 @@ const getInTouch = {
     }
   ],
   message:
-    "I am always open to feedbacks so please feel free to email me at",
+    "I am always open to feedback so please feel free to email me at",
   email: "julien.soule@uni.lu",
 };
 
@@ -247,7 +247,7 @@ const defense = {
 
 const researchActivites = {
   show: true,
-  heading: "Research Activites",
+  heading: "Research Activities",
   data: [{
     title: "Research Theme",
     description: "My research lies at the intersection of neuro-symbolic AI, multi-agent reinforcement learning, and world models. I combine symbolic reasoning with machine learning to develop intelligent, explainable, and resilient autonomous systems, with a focus on Cyberdefense and trustworthy Multi-Agent Systems that can be designed, deployed, and adapted throughout their lifecycle through human-in-the-loop supervision and formal guarantees."
@@ -255,6 +255,10 @@ const researchActivites = {
   {
     title: "Keywords",
     description: "Multi-Agent Reinforcement Learning (MARL), Multi-Agent System Organizations, Neuro-Symbolic AI, Cyberdefense & Intelligent Cyber Agents, World Modeling & Digital Twins, Software Architecture for MAS"
+  },
+  {
+    title: "Postdoctoral Research",
+    description: "My current work at SnT extends this line to agentic AI security. In collaboration with Thales Cyber Solutions, I design and evaluate agentic decision-making architectures for cybersecurity, in which action proposals produced by LLM orchestration, scripted policies or reinforcement learning are checked by an independent validation stage before execution. The emphasis is on system-level safeguards rather than model-level ones: scope validation, tool governance by risk level, persistent state with resumable checkpoints, and complete logging so that decisions can be audited and replayed. A related strand of this work looks at how prompt injection and jailbreaking propagate through agentic chains, and which defenses hold once an agent is calling external tools."
   }]
 }
 
@@ -264,29 +268,33 @@ const publications = {
   data: {
     national_conference: [
       {
-        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. De l’Organisation des Systèmes Multi-Agents de Cyberdefense. RESSI 2023.",
-        url: "https://ressi2023.sciencesconf.org/450961/document"
+        full_reference: "Soulé, J., Jamont, J.-P. Un Cadre Neuro-Symbolique pour les Modèles du Monde Multi-Agents. JFSMA 2026.",
+        url: require("../editable-stuff/papers/jfsma_2026.pdf")
       },
       {
-        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. De l’Organisation des Systèmes Multi-Agents de Cyberdefense. RJCIA 2023.",
-        url: "https://ut3-toulouseinp.hal.science/hal-04565426/document#page=97"
-      },
-      {
-        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. De l’Organisation des Systèmes Multi-Agents de Cyberdefense. JFSMA 2023.",
-        url: "https://hal.science/hal-04557739/document#page=55"
-      },
-      {
-        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., Traonouez, L.-M. Un Outil pour la Conception de SMA par Apprentissage par Renforcement et Modélisation Organisationnelle. JFSMA 2024.",
-        url: "https://hal.science/JFSMA/hal-04840721v1"
+        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. Une approche organisationnelle pour améliorer l'explicabilité et le contrôle dans l'apprentissage par renforcement Multi-agent. JFSMA 2025. (Best paper award)",
+        url: "https://www.cepadues.com/nos-articles/1148/"
       },
       {
         full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., Traonouez, L.-M. Une Approche basée sur l'Apprentissage par Renforcement pour l'Ingénierie Organisationelle d'un SMA. JFSMA 2024.",
         url: "https://hal.science/JFSMA/hal-04840696v1"
       },
       {
-        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. Une approche organisationnelle pour améliorer l’explicabilité et le contrôle dans l’apprentissage par renforcement Multi-agent. JFSMA 2025. (Best paper award)",
-        url: "https://www.cepadues.com/nos-articles/1148/"
-      }
+        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., Traonouez, L.-M. Un Outil pour la Conception de SMA par Apprentissage par Renforcement et Modélisation Organisationnelle. JFSMA 2024.",
+        url: "https://hal.science/JFSMA/hal-04840721v1"
+      },
+      {
+        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. De l'Organisation des Systèmes Multi-Agents de Cyberdefense. RJCIA 2023.",
+        url: "https://ut3-toulouseinp.hal.science/hal-04565426/document#page=97"
+      },
+      {
+        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. De l'Organisation des Systèmes Multi-Agents de Cyberdefense. JFSMA 2023.",
+        url: "https://hal.science/hal-04557739/document#page=55"
+      },
+      {
+        full_reference: "Soulé, J., Jamont, J.-P., Occello, M., Théron, P., & Traonouez, L.-M. De l'Organisation des Systèmes Multi-Agents de Cyberdefense. RESSI 2023.",
+        url: "https://ressi2023.sciencesconf.org/450961/document"
+      },
     ],
     international_conference: [
       {

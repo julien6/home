@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Multi-agent learning and organisations",
+    "description": "Combining reinforcement learning with explicit roles, missions and rules to guide coordination and examine the behaviour learned by a group of agents.",
+    "title_fr": "Apprentissage et organisations multi-agents",
+    "description_fr": "Associer apprentissage par renforcement et modèles explicites de rôles, missions et règles pour guider la coordination et analyser les comportements appris par un collectif."
+  },
+  {
+    "title": "Neuro-symbolic AI and world models",
+    "description": "Combining learned predictive models with domain knowledge to study multi-agent dynamics, model-based learning and the limits of simulated predictions.",
+    "title_fr": "IA neuro-symbolique et modèles du monde",
+    "description_fr": "Associer modèles prédictifs appris et connaissances du domaine pour étudier les dynamiques multi-agents, l’apprentissage fondé sur un modèle et les limites des prédictions simulées."
+  },
+  {
+    "title": "Simulation and optimisation",
+    "description": "Exploring surrogate models, active learning and genetic algorithms to analyse and calibrate complex agent-based simulations.",
+    "title_fr": "Simulation et optimisation",
+    "description_fr": "Explorer les modèles de substitution, l’apprentissage actif et les algorithmes génétiques pour analyser et calibrer des simulations complexes à base d’agents."
+  },
+  {
+    "title": "Cyberdefence and complex systems",
+    "description": "Applying and evaluating these methods in cybersecurity, digital infrastructures and other complex systems, with academic and industrial partners.",
+    "title_fr": "Cyberdéfense et systèmes complexes",
+    "description_fr": "Appliquer et évaluer ces méthodes en cybersécurité, dans les infrastructures numériques et d’autres systèmes complexes, avec des partenaires académiques et industriels."
+  }
+]

@@ -1,0 +1,91 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import path from 'node:path';
+const html = (...parts) => readFileSync(path.join('dist', ...parts, 'index.html'), 'utf8');
+
+test('bilingual static pages expose publications without client-side rendering', () => {
+  for (const lang of ['en', 'fr']) {
+    const page = html(lang, 'publications');
+    assert.match(page, new RegExp(`<html lang="${lang}"`));
+    for (const name of ['GAMAX:', 'ICAART 2027', 'MASSpace 2026']) assert.ok(page.includes(name), name);
+    assert.ok(!page.includes('Innovative Approach Reveals How Receptors'));
+    assert.match(page, /aria-sort="descending"/);
+    assert.ok(page.includes('/home/'));
+    for (const section of ['research','projects','teaching','supervision','service','awards','talks','cv','news','contact']) assert.ok(existsSync(path.join('dist',lang,section,'index.html')), `${lang}/${section}`);
+  }
+  assert.ok(existsSync('dist/documents/manuscript.pdf'));
+  assert.ok(existsSync('dist/documents/jfsma_2026.pdf'));
+  assert.ok(existsSync('dist/sitemap-index.xml'));
+});
+
+test('project pages link back to curated publications', () => {
+  const page = html('fr', 'projects', 'gamax');
+  assert.match(page, /\/home\/(?:preview\/)?fr\/publications\/#gamax-2026/);
+  assert.ok(page.includes('Présentation'));
+});
+
+test('root homepage is generated and contains legacy URL redirects', () => {
+  const page = html();
+  assert.match(page, /<html lang="en"/);
+  assert.match(page, /href="\/home\/(?:preview\/)?fr\/" hreflang="fr"/);
+  assert.ok(page.includes('Julien Soulé'));
+  assert.ok(page.includes("hash.startsWith('#/')"));
+  assert.ok(!page.includes('<div id="root"></div>'));
+});
+
+test('language selector keeps the current page and exposes its target language', () => {
+  const en = html('en', 'projects', 'mimico');
+  const fr = html('fr', 'projects', 'mimico');
+  assert.match(en, /href="\/home\/(?:preview\/)?fr\/projects\/mimico\/" hreflang="fr"/);
+  assert.match(fr, /href="\/home\/(?:preview\/)?en\/projects\/mimico\/" hreflang="en"/);
+  assert.ok(en.includes('Lire cette page en français'));
+  assert.ok(fr.includes('View this page in English'));
+  assert.match(en, /<svg aria-hidden="true"/);
+});
+
+test('current research and talks appear on both localized sites', () => {
+  for (const lang of ['fr','en']) {
+    assert.ok(html(lang,'projects','mimico').includes('MIMICO'));
+    assert.ok(html(lang,'projects','flomas').includes('MIAI'));
+    const calisicell = html(lang,'projects','calisicell');
+    assert.ok(calisicell.includes('https://gitlab.com/isicell-irit'));
+    assert.ok(calisicell.includes('David Bernard'));
+    const airbus = html(lang,'projects','ai4env-worldmodels');
+    assert.ok(airbus.includes('Airbus'));
+    assert.ok(airbus.includes('2027'));
+    assert.ok(html(lang,'supervision').includes('Enzo Claeyssen'));
+    const talks = html(lang,'talks');
+    assert.ok(talks.includes('Learning Multi-Agent Dynamics with Partial Knowledge'));
+    assert.ok(talks.includes('World Models: Overview, Evaluation, and Neuro-Symbolic Perspectives'));
+    assert.ok(html(lang,'cv').includes('cv-julien-soule-optimisation-ml.pdf'));
+  }
+  assert.ok(existsSync('dist/documents/cv-julien-soule-optimisation-ml.pdf'));
+});
+
+test('homepage highlights link to the current academic CV and scientific contributions', () => {
+  for (const lang of ['fr','en']) {
+    const home = html(lang);
+    assert.ok(home.includes('/documents/cv-academique-julien-soule.pdf'));
+    assert.ok(home.includes('/publications/#aamas-explainability-2025'));
+    assert.ok(home.includes('/publications/#jfsma-world-models-2026'));
+    assert.ok(home.includes('/projects/mimico/'));
+    assert.ok(home.includes('/projects/calisicell/'));
+    assert.ok(home.includes('<details class="mobile-navigation"'));
+    const worldModel = html(lang,'projects','ns-mawm');
+    assert.ok(worldModel.includes('/publications/#jfsma-world-models-2026'));
+    assert.ok(html(lang,'cv').includes('/documents/cv-academique-julien-soule.pdf'));
+  }
+  assert.ok(existsSync('dist/documents/cv-academique-julien-soule.pdf'));
+  assert.ok(!existsSync('dist/candidatures'));
+  assert.ok(!existsSync('dist/documents/FLOMAS_LEFEVRE_BETTINELLI.pdf'));
+  assert.ok(!existsSync('dist/static/media/FLOMAS_LEFEVRE_BETTINELLI.ff454d6ae0be105af5b1.pdf'));
+  assert.deepEqual(readFileSync('dist/documents/academic_cv.pdf'), readFileSync('dist/documents/cv-academique-julien-soule.pdf'));
+  assert.deepEqual(readFileSync('dist/static/media/academic_cv.5e008d22f16825f27be9.pdf'), readFileSync('dist/documents/cv-academique-julien-soule.pdf'));
+});
+
+test('publication sorting uses the translated paper type', () => {
+  const fr = html('fr', 'publications');
+  assert.ok(fr.includes('data-type="International Conference" data-sort-type="Conférence internationale"'));
+  assert.ok(fr.includes('data-type="International Journal" data-sort-type="Revue internationale"'));
+});

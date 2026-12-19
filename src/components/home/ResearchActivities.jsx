@@ -24,6 +24,7 @@ const ResearchActivities = ({ researchActivities }) => {
           </Row>
         </Jumbotron>
       </Container>
+              <center><ResearchActivity key={0} data={researchActivities.data[2]} /></center>
     </section>
   );
 }

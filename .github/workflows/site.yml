@@ -1,0 +1,81 @@
+name: Publish portfolio or review preview
+on:
+  push:
+    branches: [master, review]
+  workflow_dispatch:
+permissions:
+  contents: write
+# The live site and its preview share gh-pages, so their updates must be serialized.
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref_name == 'master' || github.ref_name == 'review'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the latest source branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          path: source
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.24.0
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - name: Build site
+        working-directory: source
+        run: |
+          npm ci
+          if [ "$GITHUB_REF_NAME" = 'review' ]; then
+            SITE_BASE=/home/preview/ npm run build
+          else
+            SITE_BASE=/home/ npm run build
+          fi
+      - name: Test build and bibliography
+        working-directory: source
+        run: |
+          npm test
+          python3 -m unittest discover -s scripts -p "test_*.py"
+      - name: Check for existing published site
+        id: existing
+        working-directory: source
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages > /dev/null; then
+            echo 'exists=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'exists=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Check out published site
+        if: steps.existing.outputs.exists == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: existing
+      - name: Assemble publication
+        run: |
+          mkdir -p publish
+          if [ "$GITHUB_REF_NAME" = 'review' ]; then
+            # Never replace the public site with just a preview.
+            if [ '${{ steps.existing.outputs.exists }}' != 'true' ]; then
+              echo 'Cannot publish a preview until the gh-pages branch exists.' >&2
+              exit 1
+            fi
+            rsync -a --exclude='.git' existing/ publish/
+            mkdir -p publish/preview
+            rsync -a --delete source/dist/ publish/preview/
+          else
+            rsync -a source/dist/ publish/
+            # Keep the last preview while updating production.
+            if [ -d existing/preview ]; then
+              mkdir -p publish/preview
+              rsync -a existing/preview/ publish/preview/
+            fi
+          fi
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./publish
+          publish_branch: gh-pages
