@@ -1,0 +1,9 @@
+{
+  "short_name": "Julien Soulé",
+  "name": "Julien Soulé — Research portfolio",
+  "icons": [{ "src": "favicon.ico", "sizes": "any", "type": "image/x-icon" }],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#254b3b",
+  "background_color": "#ffffff"
+}
