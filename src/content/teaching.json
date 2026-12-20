@@ -8,7 +8,7 @@
     "title_fr": "Bases de données",
     "period_fr": "2027 · prévu",
     "institution_fr": "Toulouse School of Economics, Université Toulouse Capitole · Master 1",
-    "description_fr": "Cours et travaux dirigés en anglais, partagés avec Giorgia Nadizar, chercheuse postdoctorale à l’IRIT ; calendrier en cours de finalisation."
+    "description_fr": "Cours et travaux dirigés en anglais. Cet enseignement est partagé avec Giorgia Nadizar, chercheuse postdoctorale à l’IRIT ; le calendrier est en cours de finalisation."
   },
   {
     "title": "Introduction to databases",
@@ -49,7 +49,7 @@
     "url": "https://www.utoulouse.fr/syllabus/2627_SYL_M1_INF_IAFA.pdf",
     "title_fr": "Modélisation, conception et développement collaboratif — MCDC (KINX7AA1)",
     "institution_fr": "Université Toulouse III – Paul Sabatier · Master 1 informatique",
-    "description_fr": "Travaux pratiques de l’unité MCDC ; des TD de design patterns étaient également prévus à l’automne 2026."
+    "description_fr": "Travaux pratiques de l’unité MCDC ; des TD sur les patrons de conception (« design patterns ») étaient également prévus à l’automne 2026."
   },
   {
     "title": "Operating systems — 3AMIN333",
@@ -58,7 +58,7 @@
     "description": "Tutorials and practical classes on operating systems, systems programming, processes and memory; student support and assessment.",
     "url": "https://chamilo.grenoble-inp.fr/courses/ESISAR3AMIN333/document/site/index.html",
     "title_fr": "Systèmes d’exploitation — 3AMIN333",
-    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Troisième année ingénieur",
+    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Troisième année du cycle ingénieur",
     "description_fr": "TD et TP sur les systèmes d’exploitation, la programmation système, les processus et la mémoire ; accompagnement et évaluation."
   },
   {
@@ -68,7 +68,7 @@
     "description": "Practical classes in operating systems, including technical support and review of student work.",
     "url": "https://esisar.grenoble-inp.fr/fr/formation/syst-egrave-mes-d-exploitation-3amos302",
     "title_fr": "Systèmes d’exploitation — 3AMOS302",
-    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Troisième année ingénieur",
+    "institution_fr": "Grenoble INP – Esisar, Université Grenoble Alpes · Troisième année du cycle ingénieur",
     "description_fr": "Travaux pratiques de systèmes d’exploitation et accompagnement des étudiants."
   },
   {

@@ -44,6 +44,17 @@ test('language selector keeps the current page and exposes its target language',
   assert.match(en, /<svg aria-hidden="true"/);
 });
 
+test('French pages identify Julien as a researcher and retain proper names', () => {
+  const home = html('fr');
+  assert.match(home, /<html lang="fr"/);
+  assert.ok(home.includes('Chercheur en IA et systèmes multi-agents'));
+  assert.ok(home.includes('Chercheur postdoctoral à l’IRIT'));
+  for (const section of ['talks', 'service']) {
+    assert.ok(!html('fr', section).includes('Traduction à venir'), `${section}: unexpected translation warning`);
+  }
+  assert.ok(html('fr', 'teaching').includes('Giorgia Nadizar'));
+});
+
 test('current research and talks appear on both localized sites', () => {
   for (const lang of ['fr','en']) {
     assert.ok(html(lang,'projects','mimico').includes('MIMICO'));
@@ -130,4 +141,7 @@ test('publication sorting uses the translated paper type', () => {
   const fr = html('fr', 'publications');
   assert.ok(fr.includes('data-type="International Conference" data-sort-type="Conférence internationale"'));
   assert.ok(fr.includes('data-type="International Journal" data-sort-type="Revue internationale"'));
+  assert.ok(fr.includes('data-type="Thesis" data-sort-type="Thèse"'));
+  assert.ok(fr.includes('Thèse de doctorat'));
+  assert.ok(fr.includes('Référence à vérifier'));
 });

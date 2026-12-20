@@ -1,6 +1,7 @@
 [
   {
     "title": "Learning Multi-Agent Dynamics with Partial Knowledge: A Neuro-Symbolic Approach to World Models",
+    "title_fr": "Learning Multi-Agent Dynamics with Partial Knowledge: A Neuro-Symbolic Approach to World Models",
     "period": "30 November 2026",
     "period_fr": "30 novembre 2026",
     "institution": "IRIT · SMAC, Toulouse",
@@ -15,11 +16,12 @@
     "period_fr": "8 décembre 2026",
     "institution": "LIRIS · SyCoSMA, Villeurbanne",
     "description": "Invited research seminar on world models for multi-agent systems.",
-    "description_fr": "Séminaire de recherche invité sur les modèles du monde pour les systèmes multi-agents.",
+    "description_fr": "Séminaire de recherche donné sur invitation, consacré aux modèles du monde pour les systèmes multi-agents.",
     "url": "https://drive.google.com/file/d/1t6mhxvFgrkITrXr-IY7Vz3pe9f6u6l1V/view?usp=sharing"
   },
   {
     "title": "When Agents Imagine Together: Neuro-Symbolic World Models for Multi-Agent RL",
+    "title_fr": "When Agents Imagine Together: Neuro-Symbolic World Models for Multi-Agent RL",
     "period": "27 October 2026",
     "period_fr": "27 octobre 2026",
     "institution": "IRIT · Université Toulouse Capitole",
@@ -29,6 +31,7 @@
   },
   {
     "title": "GAMAX: Compiling GAML Models to JAX for Faster Simulations",
+    "title_fr": "GAMAX: Compiling GAML Models to JAX for Faster Simulations",
     "period": "2026",
     "institution": "GAMA Days 2026",
     "description": "Conference presentation and abstract on GAML compilation for agent-based simulation.",
@@ -40,6 +43,7 @@
     "title_fr": "Systèmes multi-agents pour la cyberdéfense",
     "period": "2023",
     "institution": "CybAIR NATO Chair · École de l’air et de l’espace",
+    "institution_fr": "Chaire OTAN CybAIR · École de l’air et de l’espace",
     "description": "Invited presentation of research on multi-agent approaches to cyberdefence.",
     "description_fr": "Présentation invitée de recherches sur les approches multi-agents appliquées à la cyberdéfense.",
     "url": ""

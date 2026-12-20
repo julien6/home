@@ -1,11 +1,12 @@
 [
   {
     "title": "MOISE-MARL",
+    "title_fr": "MOISE-MARL",
     "description": "Research code combining multi-agent reinforcement learning and organizational modelling.",
     "url": "https://github.com/julien6/MOISE-MARL",
     "link_label": "View repository",
     "id": "moise-marl",
-    "description_fr": "Code de recherche associant apprentissage par renforcement multi-agent et modélisation organisationnelle.",
+    "description_fr": "Logiciel de recherche associant apprentissage par renforcement multi-agent et modélisation organisationnelle.",
     "detail": "MOISE+MARL connects an explicit organization of roles, missions and goals with multi-agent reinforcement learning. It provides mechanisms to guide learning and supports the analysis of behaviour from trajectories. The work was presented at AAMAS 2025 and is supported by research software.",
     "detail_fr": "MOISE+MARL relie une organisation explicite de rôles, missions et objectifs à l’apprentissage par renforcement multi-agent. Le cadre propose des mécanismes pour guider l’apprentissage et analyser les comportements à partir des trajectoires. Ces travaux ont été présentés à AAMAS 2025 et s’appuient sur un logiciel de recherche.",
     "documentation": "https://julien6.github.io/MOISE-MARL/",
@@ -24,6 +25,7 @@
   },
   {
     "title": "CybMASDE",
+    "title_fr": "CybMASDE",
     "description": "A framework for the design and study of multi-agent cyberdefence systems.",
     "url": "https://github.com/julien6/CybMASDE",
     "link_label": "View repository",
@@ -47,6 +49,7 @@
   },
   {
     "title": "ALIAS",
+    "title_fr": "ALIAS",
     "description": "Research on AI-assisted external attack surface management, developed with Thales Cyber Solutions.",
     "url": "",
     "link_label": "",
@@ -69,6 +72,7 @@
   },
   {
     "title": "AssistDiFo",
+    "title_fr": "AssistDiFo",
     "description": "Research on assisting investigations with heterogeneous digital evidence, in collaboration with the Luxembourg Police.",
     "url": "",
     "link_label": "",
@@ -91,6 +95,7 @@
   },
   {
     "title": "OMARLE",
+    "title_fr": "OMARLE",
     "description": "Cooperative grid environments for studying multi-agent reinforcement learning.",
     "url": "https://github.com/julien6/OMARLE",
     "link_label": "View repository",
@@ -115,6 +120,7 @@
   {
     "id": "mamad",
     "title": "MAMAD",
+    "title_fr": "MAMAD",
     "description": "A method for designing multi-agent systems with organizational models and reinforcement learning.",
     "description_fr": "Une méthode de conception de systèmes multi-agents associant modèles organisationnels et apprentissage par renforcement.",
     "detail": "MAMAD (MOISE+MARL Assisted MAS Design) structures the design of multi-agent systems around four activities: modelling an environment, training agents with organizational constraints, analysing the resulting behaviours and considering their transfer. It connects a symbolic description of roles and missions with multi-agent reinforcement learning; expert choices and the quality of the simulation remain central.",
@@ -138,8 +144,9 @@
   {
     "id": "gamax",
     "title": "GAMAX",
+    "title_fr": "GAMAX",
     "description": "Compiling supported GAML models into Python and JAX for agent-based simulation.",
-    "description_fr": "Compilation de modèles GAML pris en charge vers Python et JAX pour la simulation à base d’agents.",
+    "description_fr": "Compilation vers Python et JAX de modèles écrits dans le sous-ensemble de GAML pris en charge pour la simulation à base d’agents.",
     "detail": "GAMAX translates a supported subset of GAML into Python and JAX. Its approach was presented at GAMA Days 2026.",
     "detail_fr": "GAMAX traduit un sous-ensemble de GAML vers Python et JAX. Cette approche a été présentée aux GAMA Days 2026.",
     "url": "https://gama-platform.org/gama-days-2026/book/",
@@ -161,6 +168,7 @@
   {
     "id": "mimico",
     "title": "MIMICO",
+    "title_fr": "MIMICO",
     "description": "ANR project on surrogate modelling, active learning and the exploration of agent-based simulations.",
     "description_fr": "Projet ANR sur les modèles de substitution, l’apprentissage actif et l’exploration de simulations à base d’agents.",
     "detail": "MIMICO (MIMIcking the COmplexity of agent-based models) investigates surrogate models and active learning to explore and calibrate complex, computationally expensive agent-based simulations. Application areas include urban mobility and crowd simulation. The project is coordinated at IRIT by Nicolas Verstaevel, associate professor at Université Toulouse Capitole; Julien Soulé contributes as a postdoctoral researcher, exploring neuro-symbolic AI, world models and multi-agent reinforcement learning.",
@@ -207,10 +215,11 @@
   {
     "id": "calisicell",
     "title": "CalISiCell",
+    "title_fr": "CalISiCell",
     "description": "Ongoing work on genetic algorithms for agent-based simulation, in collaboration with professor Sylvain Cussat-Blanc and ISiCell developer David Bernard.",
     "description_fr": "Travaux en cours sur les algorithmes génétiques pour la simulation à base d’agents, avec Sylvain Cussat-Blanc, professeur, et David Bernard, développeur d’ISiCell.",
     "detail": "CalISiCell explores genetic algorithms to calibrate agent-based models against observations. A Master’s internship is planned for 2027, with language models among its research objectives. The topic is developed by postdoctoral researcher Julien Soulé and David Bernard, an ISiCell developer, with Sylvain Cussat-Blanc, professor at Université Toulouse Capitole, as the official supervisor.",
-    "detail_fr": "CalISiCell explore les algorithmes génétiques pour calibrer des modèles à base d’agents sur des observations. Un stage de master est prévu en 2027, avec les modèles de langage parmi ses objectifs de recherche. Le sujet est porté par Julien Soulé, chercheur postdoctoral, et David Bernard, développeur d’ISiCell, sous la responsabilité officielle de Sylvain Cussat-Blanc, professeur à l’Université Toulouse Capitole.",
+    "detail_fr": "CalISiCell explore l’utilisation d’algorithmes génétiques pour calibrer des modèles à base d’agents à partir d’observations. Un stage de master est prévu en 2027, avec les modèles de langage parmi ses objectifs de recherche. Le sujet est porté par Julien Soulé, chercheur postdoctoral, et David Bernard, développeur d’ISiCell, sous la responsabilité officielle de Sylvain Cussat-Blanc, professeur à l’Université Toulouse Capitole.",
     "url": "https://gitlab.com/isicell-irit",
     "link_label": "ISICell on GitLab",
     "link_label_fr": "ISICell sur GitLab",
@@ -232,7 +241,7 @@
     "title": "World models for grassland production forecasting",
     "title_fr": "Modèles du monde pour la prévision de production des prairies",
     "description": "Master’s internship subject connecting world models and Earth observation, planned with IRIT, ANITI and Airbus.",
-    "description_fr": "Sujet de stage de master reliant modèles du monde et observation de la Terre, prévu avec l’IRIT, ANITI et Airbus.",
+    "description_fr": "Sujet de stage de master associant modèles du monde et observation de la Terre, prévu avec l’IRIT, ANITI et Airbus.",
     "detail": "Postdoctoral researcher Julien Soulé initiated this internship subject with IRIT, ANITI and Airbus to explore world models for forecasting the grassland production index from satellite observations. The scientific contacts are Julien Soulé (postdoctoral researcher), Moncef Garouani (associate professor at Université Toulouse Capitole) and Nicolas Verstaevel (associate professor at Université Toulouse Capitole). Master’s student Enzo Claeyssen’s internship and its joint supervision are planned for 2027.",
     "detail_fr": "Julien Soulé, chercheur postdoctoral, porte ce sujet de stage avec l’IRIT, ANITI et Airbus afin d’explorer les modèles du monde pour la prévision de l’indice de production des prairies à partir de données satellitaires. Les contacts scientifiques comprennent Julien Soulé ainsi que Moncef Garouani et Nicolas Verstaevel, maîtres de conférences à l’Université Toulouse Capitole. Le stage de l’étudiant en master Enzo Claeyssen et son encadrement partagé sont prévus en 2027.",
     "url": "https://aniti.univ-toulouse.fr/fr_fr/2025/05/15/appel-a-participation-lancement-du-programme-integratif-ai4env-dedie-a-lia-pour-lenvironnement-et-le-spatial/",

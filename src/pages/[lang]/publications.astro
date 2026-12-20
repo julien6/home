@@ -11,10 +11,10 @@ export const getStaticPaths = () => languages.map(lang => ({params:{lang}}));
 const {lang} = Astro.params; const fr = lang === 'fr';
 const papers = mergePublications(manual,catalog,scholar).sort((a,b) => (b.year || 0) - (a.year || 0));
 const resolveUrl = v => v === 'local:jfsma' ? withBase('documents/jfsma_2026.pdf') : v;
-const typeLabels = {'International Conference':'Conférence internationale','National Conference':'Conférence nationale','International Journal':'Revue internationale','National Journal':'Revue nationale','International Workshop':'Atelier international','National Workshop':'Atelier national'};
+const typeLabels = {'International Conference':'Conférence internationale','National Conference':'Conférence nationale','International Journal':'Revue internationale','National Journal':'Revue nationale','International Workshop':'Atelier international','National Workshop':'Atelier national','Thesis':'Thèse'};
 const categories = [...new Set(papers.map(p => p.type).filter(Boolean))].sort();
 const label = type => fr ? (typeLabels[type] || type) : type;
-const statusLabels = {'Accepted · Full paper':'Accepté · article long', 'Conference abstract':'Résumé de conférence', 'Best paper award':'Prix du meilleur article', 'Publication year to verify':'Année de publication à vérifier'};
+const statusLabels = {'Accepted · Full paper':'Accepté · article long', 'Conference abstract':'Résumé de conférence', 'Best paper award':'Prix du meilleur article', 'Publication year to verify':'Année de publication à vérifier', 'Reference to verify':'Référence à vérifier', 'PhD thesis':'Thèse de doctorat'};
 ---
 <Layout {lang} title="Publications" description={fr ? "Publications de Julien Soulé sur les systèmes multi-agents, l’IA et la cyberdéfense." : "Julien Soulé’s publications on multi-agent systems, AI and cyberdefence."}>
 <section class="section academic-page">
