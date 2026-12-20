@@ -63,6 +63,17 @@ test('current research and talks appear on both localized sites', () => {
   assert.ok(existsSync('dist/documents/cv-julien-soule-optimisation-ml.pdf'));
 });
 
+test('reviewing activity and collaborator roles appear in both languages', () => {
+  for (const lang of ['en', 'fr']) {
+    const service = html(lang, 'service');
+    assert.match(service, lang === 'fr' ? /ICAPS \(2026 et 2027\)/ : /ICAPS \(2026 and 2027\)/);
+    const project = html(lang, 'projects', 'calisicell');
+    assert.ok(project.includes(lang === 'fr' ? 'David Bernard, développeur d’ISiCell' : 'ISiCell developer David Bernard'));
+    assert.ok(project.includes(lang === 'fr' ? 'Sylvain Cussat-Blanc, professeur' : 'professor Sylvain Cussat-Blanc'));
+    assert.ok(html(lang, 'publications').includes(lang === 'fr' ? 'Auteurs : ' : 'Authors: '));
+  }
+});
+
 test('homepage highlights link to the current academic CV and scientific contributions', () => {
   for (const lang of ['fr','en']) {
     const home = html(lang);
