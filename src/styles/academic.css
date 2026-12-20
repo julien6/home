@@ -3,7 +3,7 @@
 
 /* Justify prose while keeping navigation, metadata and compact link lists legible. */
 main p, .research-themes li { text-align: justify; hyphens: auto; }
-main .eyebrow, main .affiliation, main .activity-institution, main .bibliography-links,
+main .eyebrow, main .affiliation, main .activity-institution, main .bibliography-links, main .muted,
 main .filter-count, main .research-links { text-align: left; hyphens: manual; }
 
 /* Home and project summaries keep the scientific evidence easy to scan. */

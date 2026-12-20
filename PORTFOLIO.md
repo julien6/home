@@ -5,7 +5,7 @@ Le site utilise des pages statiques Astro. La production est prévue à l'adress
 ## Préparation initiale
 
 1. Vérifier sous **Settings → Pages** que le site est servi depuis la branche `gh-pages`, dossier `/ (root)`, et que GitHub Actions dispose de la permission d'écrire dans le dépôt. La branche `gh-pages` doit déjà exister pour créer un aperçu sans remplacer le site public existant.
-2. Créer une branche `review` à partir de `master` et y pousser les fichiers de cette version, sans fusionner dans `master` tant que l’aperçu n’a pas été validé. Se connecter à [Pages CMS](https://app.pagescms.org/) avec le compte GitHub propriétaire et autoriser son application GitHub pour ce dépôt. Dans le projet Pages CMS, sélectionner systématiquement `review` pour les modifications.
+2. Utiliser la branche `review` créée à partir de `master`, sans fusionner dans `master` tant que l’aperçu n’a pas été validé. Si elle a été supprimée, la recréer à partir de `master`. Se connecter à [Pages CMS](https://app.pagescms.org/) avec le compte GitHub propriétaire et autoriser son application GitHub pour ce dépôt. Dans le projet Pages CMS, sélectionner systématiquement `review` pour les modifications.
 3. Ne pas inviter de collaborateurs si vous souhaitez être seul à utiliser l'éditeur et vérifier les personnes disposant de droits d'écriture sur GitHub. Pages CMS authentifie les éditeurs : les fichiers d'un dépôt public restent lisibles par tous. Pour empêcher les écritures accidentelles sur `master`, configurer une règle de protection GitHub adaptée au dépôt et vérifier ses exceptions administrateur.
 
 ## Modifier, prévisualiser et publier
@@ -17,7 +17,7 @@ Le site utilise des pages statiques Astro. La production est prévue à l'adress
 
 **L'aperçu est public** pour toute personne disposant de l'adresse, même s'il est marqué pour ne pas être indexé. La branche et ses données sont également publiques dans un dépôt public. Ne pas y enregistrer d'informations confidentielles ou de textes non autorisés à la diffusion. Supprimer la branche `review` ne supprime pas automatiquement l'aperçu déjà publié.
 
-Un échec de construction laisse la version déjà publiée intacte. Voir l'onglet Actions pour le détail ; le déploiement ne démarre qu'après une compilation réussie. La création de la branche, l'installation de Pages CMS et les réglages GitHub nécessitent une intervention sur votre compte : le dépôt seul ne les active pas.
+Un échec de construction laisse la version déjà publiée intacte. Voir l'onglet Actions pour le détail ; le déploiement ne démarre qu'après une compilation réussie. L'installation de Pages CMS et les réglages GitHub nécessitent une intervention sur votre compte : le dépôt seul ne les active pas.
 
 ## Contenu
 
