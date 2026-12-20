@@ -74,6 +74,33 @@ test('reviewing activity and collaborator roles appear in both languages', () =>
   }
 });
 
+test('publication author labels agree with the number of authors', () => {
+  for (const lang of ['en', 'fr']) {
+    const page = html(lang, 'publications');
+    const row = id => page.match(new RegExp(`<tr id="${id}"[\\s\\S]*?<\\/tr>`))?.[0] || '';
+    for (const id of ['gamax-2026', 'masspace-satellite-2026', 'thesis-2025'])
+      assert.ok(row(id).includes(lang === 'fr' ? 'Auteur : ' : 'Author: '), `${lang}: ${id}`);
+    for (const id of ['icaart-investigation-2027', 'jfsma-world-models-2026'])
+      assert.ok(row(id).includes(lang === 'fr' ? 'Auteurs : ' : 'Authors: '), `${lang}: ${id}`);
+  }
+});
+
+test('teaching is listed in reverse chronological order, including planned courses', () => {
+  for (const lang of ['en', 'fr']) {
+    const page = html(lang, 'teaching');
+    const periods = [...page.matchAll(/class="activity-period">([^<]+)<\/div>/g)].map(match => match[1]);
+    assert.ok(periods.length > 0);
+    const dates = periods.map(period => (period.match(/\b(?:19|20)\d{2}\b/g) || []).map(Number));
+    assert.ok(dates.every(years => years.length), 'each teaching activity has a year');
+    for (let i = 1; i < dates.length; i++) {
+      const previous = dates[i - 1], current = dates[i];
+      assert.ok(Math.max(...previous) > Math.max(...current) ||
+        (Math.max(...previous) === Math.max(...current) && previous[0] >= current[0]), periods.join(', '));
+    }
+    assert.match(periods[0], lang === 'fr' ? /2027.*prévu/ : /2027.*planned/);
+  }
+});
+
 test('homepage highlights link to the current academic CV and scientific contributions', () => {
   for (const lang of ['fr','en']) {
     const home = html(lang);

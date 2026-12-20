@@ -1,11 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergePublications } from '../src/lib/publications.js';
+import { mergePublications, multipleAuthors } from '../src/lib/publications.js';
 import { readFileSync } from 'node:fs';
 const load = name => JSON.parse(readFileSync(new URL(`../src/content/${name}.json`, import.meta.url), 'utf8'));
 const manual = load('publications');
 const catalog = load('catalog');
 const scholar = load('scholar');
+
+test('author count handles inverted names and co-author lists', () => {
+  for (const author of ['Julien Soulé', 'Soulé, J.', 'Soulé, J', 'Jamont, J.-P.', 'Jamont, JP']) assert.equal(multipleAuthors(author), false, author);
+  for (const authors of ['Julien Soulé, Gauthier Vigouroux', 'Soulé, J., Jamont, J.-P', 'J. Soulé and J.-P. Jamont', 'Soulé, J. & Jamont, J.-P.']) assert.equal(multipleAuthors(authors), true, authors);
+});
 
 test('curated bibliography preserves distinct venues, current papers, and excludes unreviewed sources', () => {
   const papers=mergePublications(manual,catalog,scholar);

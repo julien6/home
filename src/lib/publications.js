@@ -1,5 +1,11 @@
 // A publication is merged only by a DOI or an explicit source identifier.
 // Similar titles can represent distinct conference presentations, so they are not merged.
+// "Family, I." (including hyphenated initials) is a single inverted name.
+export function multipleAuthors(authors) {
+  const value = String(authors || '').trim();
+  if (/^[^,;]+,\s*(?:\p{Lu}\.?[-\s]*){1,4}$/u.test(value)) return false;
+  return /[,;&]|\s(?:and|et)\s/i.test(value);
+}
 function doiKey(value) {
   const cleaned = String(value || '').trim().toLowerCase().replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '').replace(/^doi:\s*/, '');
   return cleaned ? `doi:${cleaned}` : '';

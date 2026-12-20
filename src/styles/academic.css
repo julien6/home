@@ -1,6 +1,11 @@
 .academic-page h1{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.25;margin:0 0 30px}.academic-page>h2{font-size:19px;margin-top:30px}.academic-page .lead{font-size:17px;color:#465862}.academic-page li{margin:8px 0}.paper-resources{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.filters{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0}.filters[hidden]{display:none}.filters label{font-size:13px;font-weight:600;display:grid;gap:4px}.filters input,.filters select{font:inherit;background:#fff;color:#202a31;border:1px solid #aebcc4;border-radius:3px;padding:8px;min-width:180px}.filter-count{font-size:12px;color:#61747c}.publications-table tr[hidden]{display:none}
 .paper-summary{font-size:13px;color:#465862}.bibtex{max-width:100%;overflow:auto;white-space:pre-wrap;font-size:12px}.project-facts{display:grid;grid-template-columns:110px 1fr;gap:6px 16px}.project-facts dt{font-weight:600}.project-facts dd{margin:0}
 
+/* Justify prose while keeping navigation, metadata and compact link lists legible. */
+main p, .research-themes li { text-align: justify; hyphens: auto; }
+main .eyebrow, main .affiliation, main .activity-institution, main .bibliography-links,
+main .filter-count, main .research-links { text-align: left; hyphens: manual; }
+
 /* Home and project summaries keep the scientific evidence easy to scan. */
 .scholarly-links{margin-top:12px;font-size:13px;font-weight:450;gap:8px 15px}
 .home-overview{padding-top:30px;padding-bottom:24px}
