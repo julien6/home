@@ -18,5 +18,10 @@
     "date": "2026-11-30",
     "text": "Research seminar at IRIT–SMAC on neuro-symbolic world models and multi-agent dynamics.",
     "text_fr": "Séminaire de recherche à l’IRIT–SMAC sur les modèles du monde neuro-symboliques et les dynamiques multi-agents."
+  },
+  {
+    "date": "2026-09-22",
+    "text": "Research seminar at INRAE–MIAT on neuro-symbolic approaches to explainable multi-agent reinforcement learning.",
+    "text_fr": "Séminaire de recherche à l’INRAE–MIAT sur les approches neuro-symboliques pour un apprentissage par renforcement multi-agent explicable."
   }
 ]

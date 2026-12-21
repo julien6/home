@@ -1,15 +1,5 @@
 [
   {
-    "title": "Learning Multi-Agent Dynamics with Partial Knowledge: A Neuro-Symbolic Approach to World Models",
-    "title_fr": "Learning Multi-Agent Dynamics with Partial Knowledge: A Neuro-Symbolic Approach to World Models",
-    "period": "30 November 2026",
-    "period_fr": "30 novembre 2026",
-    "institution": "IRIT · SMAC, Toulouse",
-    "description": "Research seminar on neuro-symbolic world models for multi-agent dynamics.",
-    "description_fr": "Séminaire de recherche sur les modèles du monde neuro-symboliques pour les dynamiques multi-agents.",
-    "url": ""
-  },
-  {
     "title": "World Models: Overview, Evaluation, and Neuro-Symbolic Perspectives for Multi-Agent Systems",
     "title_fr": "World Models: Overview, Evaluation, and Neuro-Symbolic Perspectives for Multi-Agent Systems",
     "period": "8 December 2026",
@@ -20,6 +10,16 @@
     "url": "https://drive.google.com/file/d/1t6mhxvFgrkITrXr-IY7Vz3pe9f6u6l1V/view?usp=sharing"
   },
   {
+    "title": "Learning Multi-Agent Dynamics with Partial Knowledge: A Neuro-Symbolic Approach to World Models",
+    "title_fr": "Learning Multi-Agent Dynamics with Partial Knowledge: A Neuro-Symbolic Approach to World Models",
+    "period": "30 November 2026",
+    "period_fr": "30 novembre 2026",
+    "institution": "IRIT · SMAC, Toulouse",
+    "description": "Research seminar on neuro-symbolic world models for multi-agent dynamics.",
+    "description_fr": "Séminaire de recherche sur les modèles du monde neuro-symboliques pour les dynamiques multi-agents.",
+    "url": ""
+  },
+  {
     "title": "When Agents Imagine Together: Neuro-Symbolic World Models for Multi-Agent RL",
     "title_fr": "When Agents Imagine Together: Neuro-Symbolic World Models for Multi-Agent RL",
     "period": "27 October 2026",
@@ -28,6 +28,16 @@
     "description": "Research seminar on neuro-symbolic world models for multi-agent reinforcement learning.",
     "description_fr": "Séminaire de recherche sur les modèles du monde neuro-symboliques pour l’apprentissage par renforcement multi-agent.",
     "url": "https://www.ut-capitole.fr/accueil/universite/membres/composantes/faculte-dinformatique/seminaires-irit-ut-capitole/when-agents-imagine-together-neuro-symbolic-world-models-for-multi-agent-rl"
+  },
+  {
+    "title": "Towards Intelligent and Explainable Multi-Agent Systems: A Neuro-Symbolic Approach to Multi-Agent Reinforcement Learning",
+    "title_fr": "Vers des systèmes multi-agents intelligents et explicables : une approche neuro-symbolique pour l’apprentissage par renforcement multi-agent",
+    "period": "22 September 2026",
+    "period_fr": "22 septembre 2026",
+    "institution": "INRAE · MIAT, Toulouse",
+    "description": "Research seminar on combining organisational knowledge with multi-agent reinforcement learning to improve control and explainability.",
+    "description_fr": "Séminaire de recherche sur l’intégration de connaissances organisationnelles à l’apprentissage par renforcement multi-agent pour en améliorer le contrôle et l’explicabilité.",
+    "url": ""
   },
   {
     "title": "GAMAX: Compiling GAML Models to JAX for Faster Simulations",
