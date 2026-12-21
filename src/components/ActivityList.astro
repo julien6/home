@@ -2,9 +2,13 @@
 import { localized, pagePath, t, withBase } from '../lib/site.js';
 const { items, lang } = Astro.props;
 function href(item) {
-  if (item.url === 'local:manuscript') return withBase('documents/manuscript.pdf');
+  if (item.url === 'local:manuscript') return withBase(lang === 'fr' ? 'documents/manuscript-fr.pdf' : 'documents/manuscript-en.pdf');
   if (item.url?.startsWith('#/')) return pagePath(lang, item.url.slice(2));
   return item.url;
 }
+function linkLabel(item) {
+  if (item.url === 'local:manuscript') return lang === 'fr' ? 'Lire le manuscrit en français' : 'Read the unofficial English translation';
+  return item.link_label || t(lang, 'more');
+}
 ---
-{items.length ? <div class="activity-list">{items.map(original => { const item = localized(original, lang); const link = href(item); return <article class="activity"><div class="activity-period">{item.period}</div><div><h2>{link ? <a href={link}>{item.title}</a> : item.title}</h2>{item.institution && <p class="activity-institution">{item.institution}</p>}{item.description && <p>{item.description}</p>}{item._untranslated && <small class="translation-note">{t(lang, 'untranslated')}</small>}{link && <p><a class="text-link" href={link} aria-label={`${item.link_label || t(lang,'more')} — ${item.title}`}>{item.link_label || t(lang,'more')} ↗</a></p>}</div></article>})}</div> : <p class="muted">{t(lang,'pending')}</p>}
+{items.length ? <div class="activity-list">{items.map(original => { const item = localized(original, lang); const link = href(item); return <article class="activity"><div class="activity-period">{item.period}</div><div><h2>{link ? <a href={link}>{item.title}</a> : item.title}</h2>{item.institution && <p class="activity-institution">{item.institution}</p>}{item.description && <p>{item.description}</p>}{item._untranslated && <small class="translation-note">{t(lang, 'untranslated')}</small>}{link && <p><a class="text-link" href={link} aria-label={`${linkLabel(item)} — ${item.title}`}>{linkLabel(item)} ↗</a></p>}</div></article>})}</div> : <p class="muted">{t(lang,'pending')}</p>}

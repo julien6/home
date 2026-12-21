@@ -19,6 +19,26 @@ test('bilingual static pages expose publications without client-side rendering',
   assert.ok(existsSync('dist/sitemap-index.xml'));
 });
 
+test('both thesis versions are accessible and identify the English translation', () => {
+  for (const lang of ['en', 'fr']) {
+    for (const section of ['cv', 'research', 'publications']) {
+      const page = html(lang, section);
+      assert.match(page, /href="\/home\/(?:preview\/)?documents\/manuscript-fr\.pdf" hreflang="fr"/);
+      assert.match(page, /href="\/home\/(?:preview\/)?documents\/manuscript-en\.pdf" hreflang="en"/);
+      assert.ok(page.includes(lang === 'fr' ? 'Traduction anglaise non officielle (PDF)' : 'Unofficial English translation (PDF)'));
+    }
+    const cv = html(lang, 'cv');
+    assert.ok(cv.includes(lang === 'fr' ? 'Lire le manuscrit en français' : 'Read the unofficial English translation'));
+  }
+  assert.ok(existsSync('dist/documents/manuscript.pdf'));
+  assert.ok(existsSync('dist/documents/manuscript-fr.pdf'));
+  assert.ok(existsSync('dist/documents/manuscript-en.pdf'));
+  assert.ok(existsSync('dist/documents/thesis-pca-supplement.pdf'));
+  for (const lang of ['en', 'fr']) {
+    assert.match(html(lang, 'research'), /href="\/home\/(?:preview\/)?documents\/thesis-pca-supplement\.pdf"/);
+  }
+});
+
 test('project pages link back to curated publications', () => {
   const page = html('fr', 'projects', 'gamax');
   assert.match(page, /\/home\/(?:preview\/)?fr\/publications\/#gamax-2026/);

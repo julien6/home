@@ -4,7 +4,8 @@
 /* Justify prose while keeping navigation, metadata and compact link lists legible. */
 main p, .research-themes li { text-align: justify; hyphens: auto; }
 main .eyebrow, main .affiliation, main .activity-institution, main .bibliography-links, main .muted,
-main .filter-count, main .research-links { text-align: left; hyphens: manual; }
+main .filter-count, main .research-links, main .thesis-links { text-align: left; hyphens: manual; }
+.thesis-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
 /* Home and project summaries keep the scientific evidence easy to scan. */
 .scholarly-links{margin-top:12px;font-size:13px;font-weight:450;gap:8px 15px}
