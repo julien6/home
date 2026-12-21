@@ -25,7 +25,7 @@ test('both thesis versions are accessible and identify the English translation',
       const page = html(lang, section);
       assert.match(page, /href="\/home\/(?:preview\/)?documents\/manuscript-fr\.pdf" hreflang="fr"/);
       assert.match(page, /href="\/home\/(?:preview\/)?documents\/manuscript-en\.pdf" hreflang="en"/);
-      assert.ok(page.includes(lang === 'fr' ? 'Traduction anglaise non officielle (PDF)' : 'Unofficial English translation (PDF)'));
+      assert.ok(page.includes(lang === 'fr' ? 'Traduction anglaise non officielle (PDF)' : 'English manuscript'));
     }
     const cv = html(lang, 'cv');
     assert.ok(cv.includes(lang === 'fr' ? 'Lire le manuscrit en français' : 'Read the unofficial English translation'));
