@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ThesisLinks from '../../components/ThesisLinks.astro';
-import { languages, localized, pagePath, withBase } from '../../lib/site.js';
+import { languages, localized, pagePath } from '../../lib/site.js';
 import themes from '../../content/research.json';
 import publications from '../../content/publications.json';
 import profile from '../../content/profile.json';
@@ -85,7 +85,6 @@ const selected = ['aamas-explainability-2025', 'jaamas-mamad-2026', 'jfsma-world
   <p class="research-links"><a href={pagePath(lang, 'publications')}>{fr ? 'Toutes les publications' : 'All publications'} →</a></p>
   <h2>{fr ? 'Thèse de doctorat' : 'Doctoral thesis'}</h2>
   <p class="research-links"><ThesisLinks {lang} /></p>
-  <p>{fr ? 'Pour faciliter la lecture des annotations de la figure PCA : ' : 'For a clearer view of the PCA figure’s annotations: '}<a href={withBase('documents/thesis-pca-supplement.pdf')}>{fr ? 'complément de lecture (PDF, anglais)' : 'supplementary reading aid (PDF)'}</a>.</p>
 </section>
 </Layout>
 <style>

@@ -35,7 +35,7 @@ test('both thesis versions are accessible and identify the English translation',
   assert.ok(existsSync('dist/documents/manuscript-en.pdf'));
   assert.ok(existsSync('dist/documents/thesis-pca-supplement.pdf'));
   for (const lang of ['en', 'fr']) {
-    assert.match(html(lang, 'research'), /href="\/home\/(?:preview\/)?documents\/thesis-pca-supplement\.pdf"/);
+    assert.doesNotMatch(html(lang, 'research'), /href="\/home\/(?:preview\/)?documents\/thesis-pca-supplement\.pdf"/);
   }
 });
 
