@@ -4,5 +4,5 @@ import { withBase } from '../lib/site.js';
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 ---
-<a href={withBase('documents/manuscript-fr.pdf')} hreflang="fr" type="application/pdf">{fr ? 'Manuscrit en français (PDF)' : 'French manuscript (PDF)'}</a>
+<a href={withBase('documents/manuscript-fr.pdf')} hreflang="fr" type="application/pdf">{fr ? 'Manuscrit en français (PDF)' : 'French manuscript'}</a>
 <a href={withBase('documents/manuscript-en.pdf')} hreflang="en" type="application/pdf">{fr ? 'Traduction anglaise non officielle (PDF)' : 'English manuscript'}</a>
