@@ -1,7 +1,7 @@
 [
   {
     "title": "Promoting Explicit Organization in Multi-Agent Reinforcement Learning",
-    "authors": "",
+    "authors": "Julien Soulé, Jean-Paul Jamont, Matthieu Mastio, Nicolas Verstaevel, Benoît Gaudou",
     "venue": "AAMAS 2027 (Findings)",
     "year": 2027,
     "url": "",
@@ -20,7 +20,7 @@
   },
   {
     "title": "Black-box Active Learning for Discovering New Explanations in Complex System Exploration",
-    "authors": "",
+    "authors": "Paul Saves, Matthieu Mastio, Julien Soulé, Benoît Gaudou, Nicolas Verstaevel",
     "venue": "AAMAS 2027 (Findings)",
     "year": 2027,
     "url": "",
